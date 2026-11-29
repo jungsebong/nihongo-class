@@ -1852,28 +1852,27 @@ card.className = "bg-white border border-slate-200 hover:border-indigo-400 round
             </button>
           </div>
         `;
-        row.querySelector(".edit-quiz-btn").addEventListener("click", async () => {
+row.querySelector(".edit-quiz-btn").addEventListener("click", async () => {
           const nextTitle = window.prompt("새 단원명을 입력하세요:", quiz.title);
           if (nextTitle === null) return;
           const trimmed = nextTitle.trim();
           if (!trimmed || trimmed === quiz.title) return;
           try {
-            quiz.title = trimmed;
-            if (typeof saveQuizzesToStorage === "function") saveQuizzesToStorage();
-            if (typeof getSupabaseClient === "function") {
-              const sb = getSupabaseClient();
-              if (sb) {
-                const { error } = await sb.from("quizzes").update({ title: trimmed }).eq("id", quiz.id);
-                if (error) throw error;
-              }
+            if (appState.supabase && appState.isCloudConnected) {
+              const { error } = await appState.supabase
+                .from("quizzes")
+                .update({ title: trimmed })
+                .eq("id", quiz.id);
+              if (error) throw error;
             }
+            quiz.title = trimmed;
+            localStorage.setItem(LS_KEYS.QUIZZES_FALLBACK, JSON.stringify(appState.quizzes));
             showToast("단원명이 수정되었습니다.");
             renderAdminDashboard();
-            if (typeof renderStudentDashboard === "function") renderStudentDashboard();
           } catch (err) {
             showToast(`⚠️ 수정 오류: ${err.message}`);
           }
-        });
+        });          
         row.querySelector(".del-quiz-btn").addEventListener("click", async () => {
           const ok = await openConfirm("단원 삭제", `"${quiz.title}" 단원을 삭제할까요?`);
           if (!ok) return;
