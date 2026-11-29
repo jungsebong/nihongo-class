@@ -1238,7 +1238,33 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+function hasJapanese(str) {
+  return /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/.test(String(str || ""));
+}
 
+function speakJapanese(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("이 브라우저에서는 음성 재생을 지원하지 않습니다.");
+    return;
+  }
+  // 괄호 힌트([발음])나 빈칸 기호(（ ） )를 정리해 자연스럽게 읽도록 처리
+  const cleanText = String(text || "")
+    .replace(/\[.*?\]/g, "")
+    .replace(/[（）()＿_]/g, " ")
+    .trim();
+  if (!cleanText) return;
+
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  utter.lang = "ja-JP";
+  utter.rate = 0.9;
+
+  const voices = window.speechSynthesis.getVoices();
+  const jaVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes("ja"));
+  if (jaVoice) utter.voice = jaVoice;
+
+  window.speechSynthesis.speak(utter);
+}
     // =========================================================
     // 6. Student Mode — Unit List & Interactive Quiz Engine
     // =========================================================
@@ -1395,71 +1421,97 @@ card.className = "bg-white border border-slate-200 hover:border-indigo-400 round
       document.getElementById("qCategoryBadge").textContent = q.category;
       document.getElementById("qSubPrompt").textContent = q.subPrompt || "";
       document.getElementById("qNumberLabel").textContent = `Q${currentIndex + 1} / ${stats.total}`;
+// Prompt Display
+  const promptEl = document.getElementById("qPromptText");
+  promptEl.className = q.category === "히라가나 → 뜻"
+    ? "jp font-extrabold text-slate-900 text-4xl sm:text-5xl tracking-wide inline-flex items-center justify-center gap-3 flex-wrap"
+    : "jp font-extrabold text-slate-900 text-2xl sm:text-3xl inline-flex items-center justify-center gap-3 flex-wrap";
 
-      // Prompt Display
-      const promptEl = document.getElementById("qPromptText");
-      promptEl.textContent = q.prompt;
-      promptEl.className = q.category === "히라가나 → 뜻"
-        ? "jp font-extrabold text-slate-900 text-4xl sm:text-5xl tracking-wide"
-        : "jp font-extrabold text-slate-900 text-2xl sm:text-3xl";
+  if (hasJapanese(q.prompt)) {
+    promptEl.innerHTML = `
+      <span>${escapeHtml(q.prompt)}</span>
+      <button type="button" id="promptSpeakBtn" title="일본어 발음 듣기"
+        class="w-10 h-10 rounded-full bg-indigo-100 hover:bg-indigo-200 active:scale-95 text-indigo-700 text-lg inline-flex items-center justify-center shadow-sm transition shrink-0">
+        🔊
+      </button>
+    `;
+    document.getElementById("promptSpeakBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJapanese(q.prompt);
+    });
+  } else {
+    promptEl.textContent = q.prompt;
+  }
 
-      // 4 Options: Hide reveal before answering; simultaneously show ALL 4 reveals immediately after selecting
-      const listEl = document.getElementById("qOptionsList");
-      listEl.innerHTML = "";
+  // 4 Options: Hide reveal before answering; simultaneously show ALL 4 reveals immediately after selecting
+  const listEl = document.getElementById("qOptionsList");
+  listEl.innerHTML = "";
 
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.disabled = isAnswered;
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
 
-        let cardStyle = "bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30";
-        let letterStyle = "bg-slate-100 text-slate-600";
-        let revealStyle = "bg-indigo-50 text-indigo-700";
-        let statusIcon = "";
+    let cardStyle = "bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30";
+    let letterStyle = "bg-slate-100 text-slate-600";
+    let revealStyle = "bg-indigo-50 text-indigo-700";
+    let statusIcon = "";
 
-        if (isAnswered) {
-          if (idx === q.answerIndex) {
-            cardStyle = "bg-emerald-50 border-emerald-500";
-            letterStyle = "bg-emerald-600 text-white";
-            revealStyle = "bg-emerald-100 text-emerald-800";
-            statusIcon = `<span class="text-emerald-600 font-extrabold text-lg">✓</span>`;
-          } else if (idx === chosenIdx) {
-            cardStyle = "bg-rose-50 border-rose-500";
-            letterStyle = "bg-rose-600 text-white";
-            revealStyle = "bg-rose-100 text-rose-800";
-            statusIcon = `<span class="text-rose-600 font-extrabold text-lg">✕</span>`;
-          } else {
-            cardStyle = "bg-white border-slate-200 opacity-90";
-          }
-        }
+    if (isAnswered) {
+      if (idx === q.answerIndex) {
+        cardStyle = "bg-emerald-50 border-emerald-500";
+        letterStyle = "bg-emerald-600 text-white";
+        revealStyle = "bg-emerald-100 text-emerald-800";
+        statusIcon = `<span class="text-emerald-600 font-extrabold text-lg">✓</span>`;
+      } else if (idx === chosenIdx) {
+        cardStyle = "bg-rose-50 border-rose-500";
+        letterStyle = "bg-rose-600 text-white";
+        revealStyle = "bg-rose-100 text-rose-800";
+        statusIcon = `<span class="text-rose-600 font-extrabold text-lg">✕</span>`;
+      } else {
+        cardStyle = "bg-white border-slate-200 opacity-90";
+      }
+    }
 
-        const revealHtml = isAnswered && opt.reveal
-          ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold jp ${revealStyle} fade-in">${escapeHtml(opt.reveal)}</span>`
-          : "";
+    const revealHtml = isAnswered && opt.reveal
+      ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold jp ${revealStyle} fade-in">${escapeHtml(opt.reveal)}</span>`
+      : "";
 
-        btn.className = `w-full flex items-center justify-between gap-3 text-left border-2 rounded-2xl px-4 py-3.5 transition ${cardStyle}`;
-        btn.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <span class="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold ${letterStyle}">
-              ${LETTERS[idx]}
-            </span>
-            <div class="flex flex-wrap items-center gap-2 min-w-0">
-              <span class="jp font-bold text-slate-900 ${q.category === "히라가나 → 뜻" ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}">${escapeHtml(opt.label)}</span>
-              ${revealHtml}
-            </div>
-          </div>
-          ${statusIcon}
-        `;
+    const speakOptBtnHtml = hasJapanese(opt.label)
+      ? `<span role="button" tabindex="0" title="일본어 발음 듣기" class="opt-speak-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-100 active:scale-95 text-indigo-700 text-sm transition shrink-0">🔊</span>`
+      : "";
 
-        btn.addEventListener("click", () => {
-          if (appState.session.answers[currentIndex] !== undefined) return;
-          appState.session.answers[currentIndex] = idx;
-          renderCurrentQuestion();
-        });
+    btn.className = `w-full flex items-center justify-between gap-3 text-left border-2 rounded-2xl px-4 py-3.5 transition ${cardStyle}`;
+    btn.innerHTML = `
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <span class="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold ${letterStyle}">
+          ${LETTERS[idx]}
+        </span>
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="jp font-bold text-slate-900 ${q.category === "히라가나 → 뜻" ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}">${escapeHtml(opt.label)}</span>
+          ${speakOptBtnHtml}
+          ${revealHtml}
+        </div>
+      </div>
+      ${statusIcon}
+    `;
 
-        listEl.appendChild(btn);
+    const speakSpan = btn.querySelector(".opt-speak-btn");
+    if (speakSpan) {
+      speakSpan.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        speakJapanese(opt.label);
       });
+    }
 
+    btn.addEventListener("click", () => {
+      if (appState.session.answers[currentIndex] !== undefined) return;
+      appState.session.answers[currentIndex] = idx;
+      renderCurrentQuestion();
+    });
+
+    listEl.appendChild(btn);
+  });
       // Explanation Box
       const expBox = document.getElementById("qExplanationBox");
       if (isAnswered) {
