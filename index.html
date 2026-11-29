@@ -135,7 +135,7 @@
         </button>
       </div>
 
-      <div id="studentQuizGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      <div id="studentQuizGrid" class="flex flex-col gap-2.5"></div>
     </section>
 
     <!-- 3. STUDENT MODE: ACTIVE QUIZ -->
@@ -1249,29 +1249,29 @@
 
         const isReview = quiz.level === "복습" || quiz.title.includes("취약");
         const card = document.createElement("div");
-        card.className = "bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-3xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between";
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isReview ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-indigo-50 text-indigo-700"}">
-                ${escapeHtml(quiz.level || "4A")}
-              </span>
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">
-                ${badgeText}
-              </span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 leading-snug">${escapeHtml(quiz.title)}</h3>
-            <p class="text-xs text-slate-500 font-medium">총 ${quiz.questions.length}문항 · 4지선다 반복 훈련</p>
-          </div>
-          <div class="mt-5 flex gap-2">
-            <button type="button" class="start-normal-btn flex-1 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
-              ✏️ 시작하기
-            </button>
-            <button type="button" class="start-shuffle-btn px-3.5 py-3 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition" title="문제와 보기 순서를 섞어서 시작">
-              🔀 섞어서
-            </button>
-          </div>
-        `;
+card.className = "bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl px-4 py-3 shadow-sm hover:shadow transition flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+    card.innerHTML = `
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold ${isReview ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-indigo-50 text-indigo-700 border border-indigo-200"}">
+          ${escapeHtml(quiz.level || "4A")}
+        </span>
+        <div class="min-w-0">
+          <h3 class="text-base font-extrabold text-slate-900 truncate">${escapeHtml(quiz.title)}</h3>
+          <p class="text-xs text-slate-500 font-medium mt-0.5">총 ${quiz.questions.length}문항 · 4지선다 반복 훈련</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${badgeClass}">
+          ${badgeText}
+        </span>
+        <button type="button" class="start-normal-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+          ✏️ 시작하기
+        </button>
+        <button type="button" class="start-shuffle-btn px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition">
+          🔀 섞어서
+        </button>
+      </div>
+    `;
         card.querySelector(".start-normal-btn").addEventListener("click", () => startQuizSession(quiz, { shuffle: false }));
         card.querySelector(".start-shuffle-btn").addEventListener("click", () => startQuizSession(quiz, { shuffle: true }));
         container.appendChild(card);
