@@ -144,9 +144,14 @@
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📚 승혁쿤의 학습 단원</h2>
           <p class="text-sm text-slate-500 mt-0.5">풀고 싶은 단원을 골라 시작해 보세요. 결과는 자동으로 저장됩니다.</p>
         </div>
-        <button id="refreshStudentListBtn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition">
-          🔄 목록 새로고침
-        </button>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+      <button id="backToAdminBtn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition">
+        👨‍🏫 관리자 대시보드로
+      </button>
+      <button id="refreshStudentListBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition">
+        🔄 목록 새로고침
+      </button>
+    </div>
       </div>
 
       <div id="studentQuizGrid" class="flex flex-col gap-2.5"></div>
@@ -1162,14 +1167,17 @@
     // =========================================================
     // 5. UI Utilities
     // =========================================================
-    function showView(viewId) {
-      ["viewHome", "viewStudentList", "viewStudentQuiz", "viewStudentReport", "viewAdmin"].forEach((id) => {
-        document.getElementById(id).classList.toggle("hidden", id !== viewId);
-      });
-      document.getElementById("backToHomeBtn").classList.toggle("hidden", viewId === "viewHome");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
+function showView(viewId) {
+  ["viewHome", "viewStudentList", "viewStudentQuiz", "viewStudentReport", "viewAdmin"].forEach((id) => {
+    document.getElementById(id).classList.toggle("hidden", id !== viewId);
+  });
+  document.getElementById("backToHomeBtn").classList.toggle("hidden", viewId === "viewHome");
+  const backAdminBtn = document.getElementById("backToAdminBtn");
+  if (backAdminBtn) {
+    backAdminBtn.classList.toggle("hidden", appState.currentUser?.role !== "admin");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
     let toastTimer = null;
     function showToast(msg) {
       const box = document.getElementById("toastBox");
@@ -2687,7 +2695,16 @@ try {
         document.getElementById("adminTabCloud").classList.toggle("hidden", tab !== "cloud");
       });
     });
+document.getElementById("switchToStudentModeBtn").addEventListener("click", () => {
+  renderStudentQuizList();
+  showView("viewStudentList");
+  showToast("📚 학습자 모드로 전환했습니다.");
+});
 
+document.getElementById("backToAdminBtn").addEventListener("click", () => {
+  renderAdminDashboard();
+  showView("viewAdmin");
+});
     document.getElementById("adminRefreshBtn").addEventListener("click", async () => {
       await loadAllData();
       renderAdminDashboard();
