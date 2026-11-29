@@ -2400,8 +2400,17 @@ async function callGeminiWithFallback(apiKey, payload) {
           explanation: `[${w.reading}]은(는) ${w.jp}(${w.meaning})입니다.`
         });
       });
-
-      
+try {
+    await saveQuizUnit({ title, level, questions: generated });
+    document.getElementById("tableUnitTitleInput").value = "";
+    document.getElementById("wordTableBody").innerHTML = "";
+    initWordTable();
+    showToast(`✅ "${title}" 단원(${generated.length}문항)이 등록되었습니다!`);
+    renderAdminDashboard();
+  } catch (err) {
+    showToast(`⚠️ 등록 오류: ${err.message}`);
+  }
+}
        appState.currentUser = null;
     let pendingPasswordUser = null;
 
