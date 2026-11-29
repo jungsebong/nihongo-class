@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇯🇵 승혁쿤 니혼고 교실 — 구몬 일어 반복 훈련 &amp; 학습 관리</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Web Fonts (Inter + Noto Sans KR + Noto Sans JP) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .jp {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans KR", sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .dropzone-active {
+      border-color: #4f46e5 !important;
+      background-color: #eef2ff !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       Global Sticky Header
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button id="homeLogoBtn" type="button" class="flex items-center gap-2.5 text-left group">
+        <span class="text-2xl">🇯🇵</span>
+        <div>
+          <div class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight group-hover:text-indigo-600 transition">
+            승혁쿤 니혼고 교실
+          </div>
+          <div class="text-[11px] sm:text-xs text-slate-500 font-medium hidden sm:block">
+            구몬 일어 반복 훈련 &amp; 학습 관리 시스템
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></span>
+          연결 확인 중...
+        </span>
+        <button id="backToHomeBtn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          처음으로
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       Main App Views
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. HOME / ROLE SELECTION -->
+    <section id="viewHome" class="fade-in max-w-2xl mx-auto">
+      <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg mb-6 text-center">
+        <div id="homeHeroSyncBadge" class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 px-3 py-1 rounded-full text-xs font-bold mb-3">
+          ☁️ 클라우드 동기화 준비 중...
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+          🇯🇵 승혁쿤 니혼고 교실
+        </h1>
+        <p class="text-indigo-100 text-sm sm:text-base font-medium leading-relaxed">
+          오프라인 학습지에서 배운 히라가나와 단어를 매일 즐겁게 복습하고,<br class="hidden sm:inline" />
+          실시간 리포트로 실력을 탄탄하게 키워요!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Student Card -->
+        <button id="enterStudentBtn" type="button" class="group bg-white border-2 border-slate-200 hover:border-indigo-500 rounded-3xl p-6 text-left shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-3xl flex items-center justify-center mb-4 group-hover:scale-105 transition">
+              👦
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 mb-1.5">승혁쿤 학습하기</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              로그인 없이 바로 입장! 배정된 구몬 일어 단원 퀴즈를 풀고 오답 노트로 복습해요.
+            </p>
+          </div>
+          <div class="mt-5 inline-flex items-center gap-1 text-sm font-bold text-indigo-600 group-hover:translate-x-1 transition">
+            바로 시작하기 →
+          </div>
+        </button>
+
+        <!-- Admin Card -->
+        <button id="enterAdminBtn" type="button" class="group bg-white border-2 border-slate-200 hover:border-violet-500 rounded-3xl p-6 text-left shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-violet-50 text-3xl flex items-center justify-center mb-4 group-hover:scale-105 transition">
+              👨‍🏫
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 mb-1.5">관리자 모드</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              승혁쿤의 학습 현황 진단, 비주얼 리포트 보관함, 사진 AI 새 단원 등록을 관리해요.
+            </p>
+          </div>
+          <div class="mt-5 inline-flex items-center gap-1 text-sm font-bold text-violet-600 group-hover:translate-x-1 transition">
+            PIN 번호로 입장하기 →
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT MODE: QUIZ LIST -->
+    <section id="viewStudentList" class="hidden fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📚 승혁쿤의 학습 단원</h2>
+          <p class="text-sm text-slate-500 mt-0.5">풀고 싶은 단원을 골라 시작해 보세요. 결과는 자동으로 저장됩니다.</p>
+        </div>
+        <button id="refreshStudentListBtn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition">
+          🔄 목록 새로고침
+        </button>
+      </div>
+
+      <div id="studentQuizGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 3. STUDENT MODE: ACTIVE QUIZ -->
+    <section id="viewStudentQuiz" class="hidden fade-in max-w-2xl mx-auto">
+      <!-- Top Score & Controls Banner -->
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-3xl p-4 sm:p-5 shadow-md mb-4">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <button id="exitQuizBtn" type="button" class="text-xs font-bold bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg transition">
+                ← 단원 목록
+              </button>
+              <span id="quizLevelBadge" class="text-xs font-bold bg-white/15 px-2.5 py-1 rounded-lg">4A</span>
+            </div>
+            <h2 id="quizTitleHeader" class="text-lg sm:text-xl font-extrabold leading-snug">단원 제목</h2>
+          </div>
+          <button id="shuffleQuizBtn" type="button" class="shrink-0 bg-white/20 hover:bg-white/30 border border-white/30 px-3 py-2 rounded-xl text-xs font-bold transition">
+            🔀 섞기
+          </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-white/15 rounded-xl py-2 px-1">
+            <div class="text-[11px] text-indigo-100">진행</div>
+            <div id="liveProgress" class="text-sm sm:text-base font-extrabold">1 / 20</div>
+          </div>
+          <div class="bg-white/15 rounded-xl py-2 px-1">
+            <div class="text-[11px] text-indigo-100">정답</div>
+            <div id="liveCorrect" class="text-sm sm:text-base font-extrabold">0</div>
+          </div>
+          <div class="bg-white/15 rounded-xl py-2 px-1">
+            <div class="text-[11px] text-indigo-100">오답</div>
+            <div id="liveWrong" class="text-sm sm:text-base font-extrabold">0</div>
+          </div>
+          <div class="bg-white/15 rounded-xl py-2 px-1">
+            <div class="text-[11px] text-indigo-100">정답률</div>
+            <div id="liveRate" class="text-sm sm:text-base font-extrabold">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Mode Banner -->
+      <div id="reviewBanner" class="hidden items-center justify-between gap-2 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-4 py-2.5 mb-3 text-xs sm:text-sm font-bold">
+        <span id="reviewBannerText">🔄 틀린 문제 복습 모드</span>
+        <button id="exitReviewModeBtn" type="button" class="bg-white border border-amber-300 px-2.5 py-1 rounded-lg text-xs hover:bg-amber-100 transition">
+          전체 문제로
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="quizCategoryPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-2"></div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-4">
+        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="qCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">히라가나 → 뜻</span>
+            <span id="qSubPrompt" class="text-xs font-semibold text-slate-400"></span>
+          </div>
+          <span id="qNumberLabel" class="text-xs font-bold text-slate-500">Q1 / 20</span>
+        </div>
+
+        <!-- Prompt Display -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8 mb-5 text-center">
+          <div id="qPromptText" class="jp font-extrabold text-slate-900 leading-tight"></div>
+        </div>
+
+        <!-- 4 Choice Buttons (A, B, C, D) -->
+        <div id="qOptionsList" class="flex flex-col gap-2.5"></div>
+
+        <!-- Explanation Box (Shown after answering) -->
+        <div id="qExplanationBox" class="hidden mt-4 rounded-2xl p-4 border fade-in">
+          <div id="qExplanationHeader" class="font-extrabold text-sm mb-1"></div>
+          <div id="qExplanationBody" class="text-sm text-slate-700 leading-relaxed jp"></div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-slate-100">
+          <button id="prevQBtn" type="button" class="px-4 py-3 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            ← 이전
+          </button>
+          <button id="nextQBtn" type="button" class="px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition">
+            다음 문제 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STUDENT MODE: VISUAL REPORT -->
+    <section id="viewStudentReport" class="hidden fade-in max-w-3xl mx-auto">
+      <div id="studentReportContainer"></div>
+    </section>
+
+    <!-- 5. ADMIN MODE: DASHBOARD -->
+    <section id="viewAdmin" class="hidden fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-full mb-1">
+            👨‍🏫 관리자 대시보드
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">승혁쿤 학습 관리 센터</h2>
+        </div>
+        <button id="adminRefreshBtn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition">
+          🔄 데이터 새로고침
+        </button>
+      </div>
+
+      <!-- Admin 4 Tabs -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-5 border-b border-slate-200">
+        <button class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm" data-tab="overview" type="button">
+          📊 학습 현황
+        </button>
+        <button class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50" data-tab="archive" type="button">
+          🗂️ 리포트 보관함
+        </button>
+        <button class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50" data-tab="creator" type="button">
+          📷 새 단원 추가
+        </button>
+        <button class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50" data-tab="cloud" type="button">
+          ☁️ 클라우드 &amp; AI 연결
+        </button>
+      </div>
+
+      <!-- TAB 1: 📊 학습 현황 -->
+      <div id="adminTabOverview" class="admin-tab-panel space-y-5">
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">총 응시 횟수</div>
+            <div id="kpiTotalAttempts" class="text-2xl font-extrabold text-slate-900 mt-1">0회</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">평균 정답률</div>
+            <div id="kpiAvgRate" class="text-2xl font-extrabold text-indigo-600 mt-1">0%</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">최근 학습일</div>
+            <div id="kpiLastDate" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1.5">기록 없음</div>
+          </div>
+        </div>
+
+        <!-- Category Accuracy Bar Chart -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-4">📈 영역별 누적 정답률</h3>
+          <div id="adminCategoryChart" class="space-y-4"></div>
+        </div>
+
+        <!-- Frequently Missed Questions + 1-Click Weakness Quiz -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">🔥 자주 틀리는 취약 문제 TOP</h3>
+              <p class="text-xs text-slate-500 mt-0.5">누적 오답을 모아 버튼 한 번으로 승혁쿤 전용 복습 단원을 생성합니다.</p>
+            </div>
+            <button id="createWeaknessQuizBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition">
+              🎯 취약 문제 복습 단원 자동 생성
+            </button>
+          </div>
+          <div id="adminWeaknessList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Manage Quizzes List -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">📚 등록된 단원 관리</h3>
+          <div id="adminManageQuizzesList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 🗂️ 리포트 보관함 -->
+      <div id="adminTabArchive" class="admin-tab-panel hidden">
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-base font-extrabold text-slate-900">🗂️ 승혁쿤 학습 리포트 보관함</h3>
+            <p class="text-xs text-slate-500 mt-0.5">회차를 클릭하면 승혁쿤이 본 비주얼 진단 리포트를 100% 그대로 열람할 수 있습니다.</p>
+          </div>
+          <div id="adminArchiveList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 📷 새 단원 추가 -->
+      <div id="adminTabCreator" class="admin-tab-panel hidden space-y-5">
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <!-- Sub-tabs -->
+          <div class="flex gap-2 p-1 bg-slate-100 rounded-2xl mb-6">
+            <button id="subTabPhotoBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition">
+              📷 사진으로 자동 생성 (AI)
+            </button>
+            <button id="subTabTableBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition">
+              ✍️ 단어만 간단 입력
+            </button>
+          </div>
+
+          <!-- Sub-tab A: Photo-to-Quiz (AI) -->
+          <div id="creatorPanelPhoto" class="space-y-5">
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+              💡 <strong>코드나 JSON 없이 사진만 올리세요!</strong> 학습지 사진을 여러 장 선택해 올리면 AI가 일본어 단어·발음·뜻을 읽어 4지선다 퀴즈를 자동으로 만들어 줍니다.
+            </div>
+
+            <!-- Upload Dropzone -->
+            <div id="photoDropzone" class="border-2 border-dashed border-slate-300 hover:border-indigo-400 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition bg-slate-50/60">
+              <input id="photoFileInput" type="file" accept="image/*" multiple class="hidden" />
+              <div class="text-4xl mb-2">📸</div>
+              <div class="font-extrabold text-slate-800 text-sm sm:text-base">학습지 사진을 끌어다 놓거나 클릭해서 선택하세요</div>
+              <div class="text-xs text-slate-500 mt-1">여러 장 동시 업로드 가능 · 자동 리사이징(최대 1024px JPEG)으로 빠르게 전송됩니다</div>
+            </div>
+
+            <!-- Thumbnails Preview -->
+            <div id="photoThumbnailsWrap" class="hidden">
+              <div class="flex items-center justify-between mb-2">
+                <span id="photoCountLabel" class="text-xs font-bold text-slate-700">선택된 사진 0장</span>
+                <button id="clearPhotosBtn" type="button" class="text-xs font-bold text-rose-600 hover:underline">전체 지우기</button>
+              </div>
+              <div id="photoThumbnailsGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
+            </div>
+
+            <!-- Unit Metadata Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="aiUnitTitleInput" class="block text-xs font-bold text-slate-700 mb-1.5">단원 제목 (비워두면 AI 자동 생성)</label>
+                <input id="aiUnitTitleInput" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="예: 구몬 4A 11a~20b (동물)" />
+              </div>
+              <div>
+                <label for="aiUnitLevelInput" class="block text-xs font-bold text-slate-700 mb-1.5">교재 단계</label>
+                <input id="aiUnitLevelInput" type="text" value="4A" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="예: 4A, 3A" />
+              </div>
+              <div>
+                <label for="aiQuestionCountSelect" class="block text-xs font-bold text-slate-700 mb-1.5">생성 문항 수</label>
+                <select id="aiQuestionCountSelect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="12">12문항 (가볍게)</option>
+                  <option value="16">16문항 (보통)</option>
+                  <option value="20" selected>20문항 (탄탄하게)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Generate CTA -->
+            <button id="aiGenerateBtn" type="button" class="w-full py-3.5 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2">
+              <span>✨ 사진 분석해서 퀴즈 자동 만들기</span>
+            </button>
+
+            <!-- Loading Spinner -->
+            <div id="aiLoadingBox" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-6 text-center fade-in">
+              <div class="inline-block w-9 h-9 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-3"></div>
+              <div class="font-extrabold text-indigo-900 text-sm sm:text-base">AI가 학습지 사진을 읽고 퀴즈를 생성하고 있어요...</div>
+              <div class="text-xs text-indigo-700 mt-1">사진 장수에 따라 5~15초 정도 걸릴 수 있습니다.</div>
+            </div>
+
+            <!-- Error Box -->
+            <div id="aiErrorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-4 text-xs sm:text-sm font-bold leading-relaxed"></div>
+
+            <!-- Generated Preview -->
+            <div id="aiPreviewSection" class="hidden space-y-4 pt-4 border-t border-slate-200 fade-in">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                <div>
+                  <div class="text-xs font-extrabold text-emerald-700">🎉 AI 퀴즈 생성 완료!</div>
+                  <div id="aiPreviewSummary" class="font-extrabold text-slate-900 text-base mt-0.5"></div>
+                </div>
+                <button id="aiRegisterGeneratedBtn" type="button" class="px-5 py-3 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0">
+                  ✅ 승혁쿤 단원 목록에 등록하기
+                </button>
+              </div>
+              <div class="text-xs text-slate-500 font-semibold">
+                미리보기에서 빼고 싶은 문항이 있다면 우측 '삭제' 버튼으로 제외할 수 있습니다.
+              </div>
+              <div id="aiPreviewQuestionsList" class="space-y-3 max-h-[480px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Sub-tab B: Simple Word Table Input -->
+          <div id="creatorPanelTable" class="hidden space-y-5">
+            <div class="bg-violet-50/70 border border-violet-200 rounded-2xl p-4 text-xs sm:text-sm text-violet-950 leading-relaxed">
+              ✍️ <strong>단어 4개 이상만 입력하면 끝!</strong> 일본어·발음·한국어 뜻을 적으면 <strong>히라가나 → 뜻 / 뜻 → 히라가나 / 발음 → 히라가나</strong> 3가지 유형의 4지선다 퀴즈가 자동 생성됩니다.
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label for="tableUnitTitleInput" class="block text-xs font-bold text-slate-700 mb-1.5">단원 제목 (필수)</label>
+                <input id="tableUnitTitleInput" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="예: 구몬 4A 11a~20b (단어 2: 동물)" />
+              </div>
+              <div>
+                <label for="tableUnitLevelInput" class="block text-xs font-bold text-slate-700 mb-1.5">교재 단계</label>
+                <input id="tableUnitLevelInput" type="text" value="4A" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="예: 4A" />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs font-extrabold text-slate-500">
+                    <th class="py-2 pr-2 w-1/3">일본어 (히라가나/단어)</th>
+                    <th class="py-2 px-2 w-1/4">발음 (한글)</th>
+                    <th class="py-2 px-2 w-1/3">한국어 뜻</th>
+                    <th class="py-2 pl-2 w-10 text-center">삭제</th>
+                  </tr>
+                </thead>
+                <tbody id="wordTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button id="addWordRowBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                + 행 추가
+              </button>
+              <button id="tableGenerateBtn" type="button" class="px-5 py-3 rounded-xl text-sm font-extrabold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition">
+                ✨ 자동으로 퀴즈 생성 및 등록
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ☁️ 클라우드 & AI 연결 -->
+      <div id="adminTabCloud" class="admin-tab-panel hidden space-y-5">
+        <!-- Supabase Pre-connected Card -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm max-w-2xl">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">☁️ Supabase 클라우드 DB 연결</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">
+            기본 클라우드 주소와 키가 이미 코드에 연결되어 있어, 승혁쿤 기기에서도 별도 설정 없이 바로 동기화됩니다.
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <label for="supabaseUrlInput" class="block text-xs font-bold text-slate-700 mb-1.5">Project URL</label>
+              <input id="supabaseUrlInput" type="url" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="supabaseKeyInput" class="block text-xs font-bold text-slate-700 mb-1.5">Publishable / anon Key</label>
+              <input id="supabaseKeyInput" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="saveCloudBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+                ☁️ 연결 테스트 &amp; 저장
+              </button>
+              <button id="resetCloudDefaultBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                기본 연결값 복원
+              </button>
+            </div>
+
+            <div id="cloudStatusMessage" class="text-xs font-bold pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Gemini API Key Card (LocalStorage Only) -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm max-w-2xl">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">🤖 Gemini AI 사진 분석 키 설정 (관리자 기기 전용)</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">
+            보안을 위해 Gemini API 키는 코드에 저장하지 않고, <strong>현재 사용 중인 관리자 기기의 브라우저(localStorage)</strong>에만 안전하게 보관됩니다.
+          </p>
+
+          <div class="space-y-3">
+            <div>
+              <label for="geminiKeyInput" class="block text-xs font-bold text-slate-700 mb-1.5">Gemini API Key</label>
+              <div class="relative flex items-center">
+                <input id="geminiKeyInput" type="password" class="w-full rounded-xl border border-slate-300 pl-3.5 pr-16 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="메모장에 복사해 둔 Gemini API 키를 붙여넣으세요" />
+                <button id="toggleGeminiKeyVisBtn" type="button" class="absolute right-2 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+                  보기
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button id="saveGeminiKeyBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition">
+                🔑 AI 키 저장
+              </button>
+              <button id="clearGeminiKeyBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                저장된 키 삭제
+              </button>
+            </div>
+
+            <div id="geminiKeyStatus" class="text-xs font-bold pt-0.5"></div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 leading-relaxed mt-2">
+              <div class="font-extrabold text-slate-800 mb-1">💡 안내</div>
+              1. Google AI Studio(<code class="bg-white px-1 py-0.5 rounded border border-slate-200">aistudio.google.com</code>)에서 발급받은 무료 API 키를 위 칸에 붙여넣고 <strong>AI 키 저장</strong>을 누르세요.<br />
+              2. 한 번 저장해 두면 다음부터는 바로 <strong>📷 새 단원 추가 → 사진으로 자동 생성</strong> 탭에서 학습지 사진만 올려 퀴즈를 만들 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       Modals & Toast (No native alert() / confirm())
+       ========================================================= -->
+
+  <!-- PIN Login Modal -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-xs shadow-xl fade-in">
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-violet-50 text-2xl flex items-center justify-center mx-auto mb-2">🔐</div>
+        <h3 class="text-lg font-extrabold text-slate-900">관리자 PIN 입력</h3>
+        <p class="text-xs text-slate-500 mt-1">4자리 관리자 비밀번호를 입력하세요.</p>
+      </div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" class="w-full text-center tracking-[0.6em] text-2xl font-extrabold border-2 border-slate-200 focus:border-violet-500 rounded-2xl py-3 mb-2 focus:outline-none" placeholder="••••" />
+      <div id="pinError" class="text-center text-xs font-bold text-rose-600 min-h-[18px] mb-3"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="pinCancelBtn" type="button" class="py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">취소</button>
+        <button id="pinSubmitBtn" type="button" class="py-2.5 rounded-xl text-sm font-bold bg-violet-600 text-white hover:bg-violet-700 transition">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Report Viewer Modal -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-slate-50 rounded-3xl w-full max-w-3xl my-4 shadow-2xl overflow-hidden fade-in">
+      <div class="sticky top-0 z-10 bg-white border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+        <span class="font-extrabold text-slate-900 text-sm sm:text-base">📋 승혁쿤 비주얼 리포트 상세 보기</span>
+        <button id="closeReportModalBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          ✕ 닫기
+        </button>
+      </div>
+      <div id="reportModalBody" class="p-4 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-xl fade-in">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900 mb-2">확인</h3>
+      <p id="confirmDesc" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">취소</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl text-sm font-bold text-white bg-slate-900 shadow-lg transition-all text-center max-w-[90vw]"></div>
+
+  <!-- =========================================================
+       Application JavaScript
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. Pre-configured Production Constants
+    // =========================================================
+    const DEFAULT_SUPABASE_URL = "https://ejoqroyfvucgllompdag.supabase.co";
+    const DEFAULT_SUPABASE_KEY = "sb_publishable_5Pv0c9Pq8c3nLlPqMYLIjg_aONcWP16";
+    const ADMIN_PIN = "1234";
+
+    const LS_KEYS = {
+      SB_URL: "nihongo_supabase_url",
+      SB_KEY: "nihongo_supabase_key",
+      GEMINI_KEY: "nihongo_gemini_key",
+      QUIZZES_FALLBACK: "nihongo_local_quizzes_v1",
+      ATTEMPTS_FALLBACK: "nihongo_local_attempts_v1"
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const CATEGORY_ORDER = ["히라가나 → 뜻", "뜻 → 히라가나", "발음 → 히라가나"];
+
+    // =========================================================
+    // 2. Initial Seed Quiz: 구몬 일어 4A 1a~10b (단어 1: 몸) — 20문항
+    // =========================================================
+    const INITIAL_SEED_QUIZ = {
+      title: "구몬 일어 4A 1a~10b (단어 1: 몸)",
+      level: "4A",
+      questions: [
+        // --- 히라가나 → 뜻 (8문항: 핵심 단어 8개 전체) ---
+        {
+          id: "4a-q1",
+          category: "히라가나 → 뜻",
+          prompt: "て",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "손", reveal: "[테 · 손]" },
+            { label: "다리, 발", reveal: "[아시 · 다리, 발]" },
+            { label: "얼굴", reveal: "[카오 · 얼굴]" },
+            { label: "머리", reveal: "[아타마 · 머리]" }
+          ],
+          answerIndex: 0,
+          explanation: "て(테)는 '손'을 뜻합니다."
+        },
+        {
+          id: "4a-q2",
+          category: "히라가나 → 뜻",
+          prompt: "あし",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "손", reveal: "[테 · 손]" },
+            { label: "다리, 발", reveal: "[아시 · 다리, 발]" },
+            { label: "귀", reveal: "[미미 · 귀]" },
+            { label: "입", reveal: "[쿠치 · 입]" }
+          ],
+          answerIndex: 1,
+          explanation: "あし(아시)는 '다리, 발'을 뜻합니다."
+        },
+        {
+          id: "4a-q3",
+          category: "히라가나 → 뜻",
+          prompt: "かお",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "머리", reveal: "[아타마 · 머리]" },
+            { label: "눈", reveal: "[메 · 눈]" },
+            { label: "얼굴", reveal: "[카오 · 얼굴]" },
+            { label: "코", reveal: "[하나 · 코]" }
+          ],
+          answerIndex: 2,
+          explanation: "かお(카오)는 '얼굴'을 뜻합니다."
+        },
+        {
+          id: "4a-q4",
+          category: "히라가나 → 뜻",
+          prompt: "あたま",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "얼굴", reveal: "[카오 · 얼굴]" },
+            { label: "다리, 발", reveal: "[아시 · 다리, 발]" },
+            { label: "귀", reveal: "[미미 · 귀]" },
+            { label: "머리", reveal: "[아타마 · 머리]" }
+          ],
+          answerIndex: 3,
+          explanation: "あたま(아타마)는 '머리'를 뜻합니다."
+        },
+        {
+          id: "4a-q5",
+          category: "히라가나 → 뜻",
+          prompt: "め",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "눈", reveal: "[메 · 눈]" },
+            { label: "코", reveal: "[하나 · 코]" },
+            { label: "입", reveal: "[쿠치 · 입]" },
+            { label: "귀", reveal: "[미미 · 귀]" }
+          ],
+          answerIndex: 0,
+          explanation: "め(메)는 '눈'을 뜻합니다."
+        },
+        {
+          id: "4a-q6",
+          category: "히라가나 → 뜻",
+          prompt: "はな",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "눈", reveal: "[메 · 눈]" },
+            { label: "코", reveal: "[하나 · 코]" },
+            { label: "입", reveal: "[쿠치 · 입]" },
+            { label: "얼굴", reveal: "[카오 · 얼굴]" }
+          ],
+          answerIndex: 1,
+          explanation: "はな(하나)는 '코'를 뜻합니다."
+        },
+        {
+          id: "4a-q7",
+          category: "히라가나 → 뜻",
+          prompt: "くち",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "귀", reveal: "[미미 · 귀]" },
+            { label: "코", reveal: "[하나 · 코]" },
+            { label: "입", reveal: "[쿠치 · 입]" },
+            { label: "손", reveal: "[테 · 손]" }
+          ],
+          answerIndex: 2,
+          explanation: "くち(쿠치)는 '입'을 뜻합니다."
+        },
+        {
+          id: "4a-q8",
+          category: "히라가나 → 뜻",
+          prompt: "みみ",
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: [
+            { label: "눈", reveal: "[메 · 눈]" },
+            { label: "입", reveal: "[쿠치 · 입]" },
+            { label: "머리", reveal: "[아타마 · 머리]" },
+            { label: "귀", reveal: "[미미 · 귀]" }
+          ],
+          answerIndex: 3,
+          explanation: "みみ(미미)는 '귀'를 뜻합니다."
+        },
+
+        // --- 뜻 → 히라가나 (6문항) ---
+        {
+          id: "4a-q9",
+          category: "뜻 → 히라가나",
+          prompt: "다리, 발",
+          subPrompt: "알맞은 일본어 단어를 고르세요",
+          options: [
+            { label: "あし", reveal: "[아시 · 다리, 발]" },
+            { label: "あたま", reveal: "[아타마 · 머리]" },
+            { label: "かお", reveal: "[카오 · 얼굴]" },
+            { label: "て", reveal: "[테 · 손]" }
+          ],
+          answerIndex: 0,
+          explanation: "'다리, 발'은 히라가나로 あし(아시)입니다."
+        },
+        {
+          id: "4a-q10",
+          category: "뜻 → 히라가나",
+          prompt: "얼굴",
+          subPrompt: "알맞은 일본어 단어를 고르세요",
+          options: [
+            { label: "あたま", reveal: "[아타마 · 머리]" },
+            { label: "かお", reveal: "[카오 · 얼굴]" },
+            { label: "みみ", reveal: "[미미 · 귀]" },
+            { label: "はな", reveal: "[하나 · 코]" }
+          ],
+          answerIndex: 1,
+          explanation: "'얼굴'은 히라가나로 かお(카오)입니다."
+        },
+        {
+          id: "4a-q11",
+          category: "뜻 → 히라가나",
+          prompt: "머리",
+          subPrompt: "알맞은 일본어 단어를 고르세요",
+          options: [
+            { label: "かお", reveal: "[카오 · 얼굴]" },
+            { label: "あし", reveal: "[아시 · 다리, 발]" },
+            { label: "あたま", reveal: "[아타마 · 머리]" },
+            { label: "くち", reveal: "[쿠치 · 입]" }
+          ],
+          answerIndex: 2,
+          explanation: "'머리'는 히라가나로 あたま(아타마)입니다."
+        },
+        {
+          id: "4a-q12",
+          category: "뜻 → 히라가나",
+          prompt: "코",
+          subPrompt: "알맞은 일본어 단어를 고르세요",
+          options: [
+            { label: "め", reveal: "[메 · 눈]" },
+            { label: "みみ", reveal: "[미미 · 귀]" },
+            { label: "くち", reveal: "[쿠치 · 입]" },
+            { label: "はな", reveal: "[하나 · 코]" }
+          ],
+          answerIndex: 3,
+          explanation: "'코'는 히라가나로 はな(하나)입니다."
+        },
+        {
+          id: "4a-q13",
+          category: "뜻 → 히라가나",
+          prompt: "입",
+          subPrompt: "알맞은 일본어 단어를 고르세요",
+          options: [
+            { label: "くち", reveal: "[쿠치 · 입]" },
+            { label: "みみ", reveal: "[미미 · 귀]" },
+            { label: "はな", reveal: "[하나 · 코]" },
+            { label: "て", reveal: "[테 · 손]" }
+          ],
+          answerIndex: 0,
+          explanation: "'입'은 히라가나로 くち(쿠치)입니다."
+        },
+        {
+          id: "4a-q14",
+          category: "뜻 → 히라가나",
+          prompt: "귀",
+          subPrompt: "알맞은 일본어 단어를 고르세요",
+          options: [
+            { label: "め", reveal: "[메 · 눈]" },
+            { label: "みみ", reveal: "[미미 · 귀]" },
+            { label: "くち", reveal: "[쿠치 · 입]" },
+            { label: "あし", reveal: "[아시 · 다리, 발]" }
+          ],
+          answerIndex: 1,
+          explanation: "'귀'는 히라가나로 みみ(미미)입니다."
+        },
+
+        // --- 발음 → 히라가나 (6문항: 집중 낱글자 4개 + 핵심 단어 2개) ---
+        {
+          id: "4a-q15",
+          category: "발음 → 히라가나",
+          prompt: "[시]",
+          subPrompt: "집중 낱글자 · 발음에 맞는 글자를 고르세요",
+          options: [
+            { label: "し", reveal: "[시 · あし(다리, 발)의 글자]" },
+            { label: "て", reveal: "[테 · 손]" },
+            { label: "く", reveal: "[쿠 · くち(입)의 글자]" },
+            { label: "め", reveal: "[메 · 눈]" }
+          ],
+          answerIndex: 0,
+          explanation: "し는 [시]로 읽습니다. 낚싯바늘처럼 길게 내려와 굽은 모양이에요."
+        },
+        {
+          id: "4a-q16",
+          category: "발음 → 히라가나",
+          prompt: "[테]",
+          subPrompt: "집중 낱글자 · 발음에 맞는 글자를 고르세요",
+          options: [
+            { label: "し", reveal: "[시 · あし(다리, 발)의 글자]" },
+            { label: "て", reveal: "[테 · 손]" },
+            { label: "く", reveal: "[쿠 · くち(입)의 글자]" },
+            { label: "め", reveal: "[메 · 눈]" }
+          ],
+          answerIndex: 1,
+          explanation: "て는 [테]로 읽으며, 그 자체로 '손'이라는 뜻의 단어입니다."
+        },
+        {
+          id: "4a-q17",
+          category: "발음 → 히라가나",
+          prompt: "[쿠]",
+          subPrompt: "집중 낱글자 · 발음에 맞는 글자를 고르세요",
+          options: [
+            { label: "し", reveal: "[시 · あし(다리, 발)의 글자]" },
+            { label: "て", reveal: "[테 · 손]" },
+            { label: "く", reveal: "[쿠 · くち(입)의 글자]" },
+            { label: "め", reveal: "[메 · 눈]" }
+          ],
+          answerIndex: 2,
+          explanation: "く는 [쿠]로 읽습니다. 부등호처럼 한 번 꺾인 모양이에요."
+        },
+        {
+          id: "4a-q18",
+          category: "발음 → 히라가나",
+          prompt: "[메]",
+          subPrompt: "집중 낱글자 · 발음에 맞는 글자를 고르세요",
+          options: [
+            { label: "し", reveal: "[시 · あし(다리, 발)의 글자]" },
+            { label: "て", reveal: "[테 · 손]" },
+            { label: "く", reveal: "[쿠 · くち(입)의 글자]" },
+            { label: "め", reveal: "[메 · 눈]" }
+          ],
+          answerIndex: 3,
+          explanation: "め는 [메]로 읽으며, 그 자체로 '눈'을 뜻합니다."
+        },
+        {
+          id: "4a-q19",
+          category: "발음 → 히라가나",
+          prompt: "[쿠치]",
+          subPrompt: "발음에 맞는 일본어 단어를 고르세요",
+          options: [
+            { label: "くち", reveal: "[쿠치 · 입]" },
+            { label: "みみ", reveal: "[미미 · 귀]" },
+            { label: "はな", reveal: "[하나 · 코]" },
+            { label: "あし", reveal: "[아시 · 다리, 발]" }
+          ],
+          answerIndex: 0,
+          explanation: "[쿠치]는 く(쿠) + ち(치) = くち(입)입니다."
+        },
+        {
+          id: "4a-q20",
+          category: "발음 → 히라가나",
+          prompt: "[아타마]",
+          subPrompt: "발음에 맞는 일본어 단어를 고르세요",
+          options: [
+            { label: "かお", reveal: "[카오 · 얼굴]" },
+            { label: "あたま", reveal: "[아타마 · 머리]" },
+            { label: "あし", reveal: "[아시 · 다리, 발]" },
+            { label: "はな", reveal: "[하나 · 코]" }
+          ],
+          answerIndex: 1,
+          explanation: "[아타마]는 あ(아) + た(타) + ま(마) = あたま(머리)입니다."
+        }
+      ]
+    };
+
+    // =========================================================
+    // 3. Global State & Question Normalizer
+    // =========================================================
+    const appState = {
+      supabase: null,
+      isCloudConnected: false,
+      quizzes: [],
+      attempts: [],
+      session: {
+        quiz: null,
+        activeCategory: "전체",
+        isReviewMode: false,
+        questions: [],
+        currentIndex: 0,
+        answers: {} // { [questionIdx]: chosenOptionIdx }
+      },
+      uploadedPhotos: [], // [{ id, name, dataUrl, base64, mimeType }]
+      aiDraftUnit: null   // { title, level, questions: [...] }
+    };
+
+    function generateUUID() {
+      if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+        const r = (Math.random() * 16) | 0;
+        return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+      });
+    }
+
+    /**
+     * Normalizes question objects to the canonical schema:
+     * { id, category, prompt, subPrompt, options: [{ label, reveal }], answerIndex, explanation }
+     */
+    function normalizeQuestion(q, idx = 0) {
+      const rawOpts = Array.isArray(q.options) ? q.options : [];
+      let answerIndex = typeof q.answerIndex === "number" ? q.answerIndex : 0;
+
+      const options = rawOpts.slice(0, 4).map((o, i) => {
+        if (o.isCorrect === true && typeof q.answerIndex !== "number") {
+          answerIndex = i;
+        }
+        const label = o.label ?? o.text ?? "";
+        let reveal = o.reveal ?? o.hint ?? "";
+        if (reveal && !reveal.startsWith("[")) reveal = `[${reveal}]`;
+        return { label, reveal };
+      });
+
+      if (answerIndex < 0 || answerIndex >= options.length) answerIndex = 0;
+
+      return {
+        id: q.id || `q-${idx}-${generateUUID().slice(0, 6)}`,
+        category: q.category || "히라가나 → 뜻",
+        prompt: q.prompt || "",
+        subPrompt: q.subPrompt || (
+          q.category === "히라가나 → 뜻" ? "알맞은 한국어 뜻을 고르세요" :
+          q.category === "뜻 → 히라가나" ? "알맞은 일본어 단어를 고르세요" :
+          "발음에 맞는 일본어를 고르세요"
+        ),
+        options,
+        answerIndex,
+        explanation: q.explanation || ""
+      };
+    }
+
+    function normalizeQuiz(quiz) {
+      return {
+        ...quiz,
+        level: quiz.level || "4A",
+        questions: Array.isArray(quiz.questions) ? quiz.questions.map((q, i) => normalizeQuestion(q, i)) : []
+      };
+    }
+
+    // =========================================================
+    // 4. Supabase Storage Layer (Auto-connect + Auto-seed + Fallback)
+    // =========================================================
+    function getActiveSupabaseConfig() {
+      const url = (localStorage.getItem(LS_KEYS.SB_URL) || DEFAULT_SUPABASE_URL).trim();
+      const key = (localStorage.getItem(LS_KEYS.SB_KEY) || DEFAULT_SUPABASE_KEY).trim();
+      return { url, key };
+    }
+
+    function initSupabaseClient() {
+      const { url, key } = getActiveSupabaseConfig();
+      if (url && key && window.supabase && typeof window.supabase.createClient === "function") {
+        try {
+          appState.supabase = window.supabase.createClient(url, key);
+          return true;
+        } catch (err) {
+          console.error("Supabase init failed:", err);
+        }
+      }
+      appState.supabase = null;
+      return false;
+    }
+
+    function updateConnectionBadges(connected) {
+      appState.isCloudConnected = connected;
+      const topBadge = document.getElementById("syncStatusBadge");
+      const heroBadge = document.getElementById("homeHeroSyncBadge");
+
+      if (connected) {
+        topBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        topBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ☁️ 클라우드 동기화 연결됨`;
+        heroBadge.textContent = "☁️ 클라우드 동기화 연결됨 · 실시간 학습 관리";
+      } else {
+        topBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200";
+        topBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> 오프라인 로컬 모드`;
+        heroBadge.textContent = "💾 오프라인 로컬 모드 (네트워크 확인 필요)";
+      }
+    }
+
+    async function loadAllData() {
+      if (appState.supabase) {
+        try {
+          const [qRes, aRes] = await Promise.all([
+            appState.supabase.from("quizzes").select("*").order("created_at", { ascending: false }),
+            appState.supabase.from("attempts").select("*").order("created_at", { ascending: false })
+          ]);
+          if (qRes.error) throw qRes.error;
+          if (aRes.error) throw aRes.error;
+
+          let quizzes = (qRes.data || []).map(normalizeQuiz);
+
+          // Auto-seed initial Kumon 4A quiz if Supabase quizzes table is empty
+          if (quizzes.length === 0) {
+            const seedRow = {
+              id: generateUUID(),
+              title: INITIAL_SEED_QUIZ.title,
+              level: INITIAL_SEED_QUIZ.level,
+              questions: INITIAL_SEED_QUIZ.questions
+            };
+            const insRes = await appState.supabase.from("quizzes").insert([seedRow]).select();
+            if (!insRes.error && insRes.data && insRes.data.length > 0) {
+              quizzes = insRes.data.map(normalizeQuiz);
+            } else {
+              quizzes = [normalizeQuiz({ ...seedRow, created_at: new Date().toISOString() })];
+            }
+          }
+
+          appState.quizzes = quizzes;
+          appState.attempts = aRes.data || [];
+
+          // Mirror to localStorage as cache
+          localStorage.setItem(LS_KEYS.QUIZZES_FALLBACK, JSON.stringify(appState.quizzes));
+          localStorage.setItem(LS_KEYS.ATTEMPTS_FALLBACK, JSON.stringify(appState.attempts));
+          updateConnectionBadges(true);
+          return;
+        } catch (err) {
+          console.error("Supabase fetch failed, falling back to localStorage:", err);
+          updateConnectionBadges(false);
+        }
+      } else {
+        updateConnectionBadges(false);
+      }
+
+      // Graceful localStorage fallback
+      let localQuizzes = [];
+      let localAttempts = [];
+      try {
+        localQuizzes = JSON.parse(localStorage.getItem(LS_KEYS.QUIZZES_FALLBACK) || "[]");
+        localAttempts = JSON.parse(localStorage.getItem(LS_KEYS.ATTEMPTS_FALLBACK) || "[]");
+      } catch (e) {}
+
+      if (!Array.isArray(localQuizzes) || localQuizzes.length === 0) {
+        localQuizzes = [normalizeQuiz({
+          id: generateUUID(),
+          ...INITIAL_SEED_QUIZ,
+          created_at: new Date().toISOString()
+        })];
+        localStorage.setItem(LS_KEYS.QUIZZES_FALLBACK, JSON.stringify(localQuizzes));
+      } else {
+        localQuizzes = localQuizzes.map(normalizeQuiz);
+      }
+
+      appState.quizzes = localQuizzes;
+      appState.attempts = Array.isArray(localAttempts) ? localAttempts : [];
+    }
+
+    async function saveQuizUnit(quizObj) {
+      const normalizedQuestions = quizObj.questions.map((q, i) => normalizeQuestion(q, i));
+      const newRow = {
+        id: generateUUID(),
+        title: quizObj.title.trim(),
+        level: (quizObj.level || "4A").trim(),
+        questions: normalizedQuestions
+      };
+
+      if (appState.supabase && appState.isCloudConnected) {
+        const { data, error } = await appState.supabase.from("quizzes").insert([newRow]).select();
+        if (error) throw error;
+        const saved = normalizeQuiz((data && data[0]) || { ...newRow, created_at: new Date().toISOString() });
+        appState.quizzes.unshift(saved);
+        localStorage.setItem(LS_KEYS.QUIZZES_FALLBACK, JSON.stringify(appState.quizzes));
+        return saved;
+      }
+
+      const localSaved = normalizeQuiz({ ...newRow, created_at: new Date().toISOString() });
+      appState.quizzes.unshift(localSaved);
+      localStorage.setItem(LS_KEYS.QUIZZES_FALLBACK, JSON.stringify(appState.quizzes));
+      return localSaved;
+    }
+
+    async function deleteQuizUnit(quizId) {
+      if (appState.supabase && appState.isCloudConnected) {
+        const { error } = await appState.supabase.from("quizzes").delete().eq("id", quizId);
+        if (error) throw error;
+      }
+      appState.quizzes = appState.quizzes.filter((q) => q.id !== quizId);
+      localStorage.setItem(LS_KEYS.QUIZZES_FALLBACK, JSON.stringify(appState.quizzes));
+    }
+
+    async function saveAttemptRecord(attemptObj) {
+      const newRow = {
+        id: generateUUID(),
+        quiz_id: attemptObj.quiz_id || null,
+        quiz_title: attemptObj.quiz_title,
+        score: attemptObj.score,
+        total: attemptObj.total,
+        grade: attemptObj.grade,
+        details: attemptObj.details
+      };
+
+      if (appState.supabase && appState.isCloudConnected) {
+        try {
+          const { data, error } = await appState.supabase.from("attempts").insert([newRow]).select();
+          if (error) throw error;
+          const saved = (data && data[0]) || { ...newRow, created_at: new Date().toISOString() };
+          appState.attempts.unshift(saved);
+          localStorage.setItem(LS_KEYS.ATTEMPTS_FALLBACK, JSON.stringify(appState.attempts));
+          return { saved, synced: true };
+        } catch (err) {
+          console.error("Cloud attempt save error:", err);
+        }
+      }
+
+      const localSaved = { ...newRow, created_at: new Date().toISOString() };
+      appState.attempts.unshift(localSaved);
+      localStorage.setItem(LS_KEYS.ATTEMPTS_FALLBACK, JSON.stringify(appState.attempts));
+      return { saved: localSaved, synced: false };
+    }
+
+    async function deleteAttemptRecord(attemptId) {
+      if (appState.supabase && appState.isCloudConnected) {
+        const { error } = await appState.supabase.from("attempts").delete().eq("id", attemptId);
+        if (error) throw error;
+      }
+      appState.attempts = appState.attempts.filter((a) => a.id !== attemptId);
+      localStorage.setItem(LS_KEYS.ATTEMPTS_FALLBACK, JSON.stringify(appState.attempts));
+    }
+
+    // =========================================================
+    // 5. UI Utilities
+    // =========================================================
+    function showView(viewId) {
+      ["viewHome", "viewStudentList", "viewStudentQuiz", "viewStudentReport", "viewAdmin"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("backToHomeBtn").classList.toggle("hidden", viewId === "viewHome");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+    }
+
+    let confirmResolver = null;
+    function openConfirm(title, desc, okLabel = "삭제") {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmDesc").textContent = desc;
+      document.getElementById("confirmOkBtn").textContent = okLabel;
+      document.getElementById("confirmModal").classList.remove("hidden");
+      return new Promise((resolve) => { confirmResolver = resolve; });
+    }
+    document.getElementById("confirmCancelBtn").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.add("hidden");
+      if (confirmResolver) confirmResolver(false);
+    });
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.add("hidden");
+      if (confirmResolver) confirmResolver(true);
+    });
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Shuffles a question's 4 options while preserving the correct answerIndex.
+     */
+    function cloneQuestionWithShuffledOptions(q) {
+      const indexed = q.options.map((opt, idx) => ({
+        opt: { ...opt },
+        isAns: idx === q.answerIndex
+      }));
+      const shuffled = shuffleArray(indexed);
+      const newAnswerIndex = shuffled.findIndex((item) => item.isAns);
+      return {
+        ...q,
+        options: shuffled.map((item) => item.opt),
+        answerIndex: newAnswerIndex >= 0 ? newAnswerIndex : 0
+      };
+    }
+
+    function formatDate(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function computeGrade(pct) {
+      if (pct >= 95) return { grade: "S", color: "bg-gradient-to-br from-indigo-600 to-violet-600", msg: "완벽해요 승혁쿤! 🎉 이번 단원의 히라가나와 단어를 완전히 마스터했네요! すごい！" };
+      if (pct >= 80) return { grade: "A", color: "bg-emerald-600", msg: "아주 잘했어요 승혁쿤! 👏 틀린 몇 문제만 복습하면 금방 100점이에요!" };
+      if (pct >= 65) return { grade: "B", color: "bg-blue-600", msg: "잘하고 있어요! 헷갈렸던 단어들을 오답 노트에서 소리 내어 읽어볼까요?" };
+      return { grade: "C", color: "bg-rose-500", msg: "괜찮아요, 반복하면 금방 외워져요! 아래 오답 노트를 보고 다시 도전해 봐요! 파이팅!" };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================
+    // 6. Student Mode — Unit List & Interactive Quiz Engine
+    // =========================================================
+    function renderStudentQuizList() {
+      const container = document.getElementById("studentQuizGrid");
+      container.innerHTML = "";
+
+      if (appState.quizzes.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-3xl p-8 text-center text-slate-500 text-sm">등록된 학습 단원이 없습니다. 관리자 모드에서 단원을 추가해 주세요.</div>`;
+        return;
+      }
+
+      appState.quizzes.forEach((quiz) => {
+        const myAttempts = appState.attempts.filter((a) => a.quiz_id === quiz.id || a.quiz_title === quiz.title);
+        let badgeText = "미응시";
+        let badgeClass = "bg-slate-100 text-slate-500";
+        if (myAttempts.length > 0) {
+          const bestPct = Math.max(...myAttempts.map((a) => (a.total > 0 ? Math.round((a.score / a.total) * 100) : 0)));
+          badgeText = `최고 ${bestPct}% (${myAttempts.length}회)`;
+          badgeClass = bestPct >= 80 ? "bg-emerald-50 text-emerald-700" : "bg-indigo-50 text-indigo-700";
+        }
+
+        const isReview = quiz.level === "복습" || quiz.title.includes("취약");
+        const card = document.createElement("div");
+        card.className = "bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-3xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isReview ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-indigo-50 text-indigo-700"}">
+                ${escapeHtml(quiz.level || "4A")}
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">
+                ${badgeText}
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 leading-snug">${escapeHtml(quiz.title)}</h3>
+            <p class="text-xs text-slate-500 font-medium">총 ${quiz.questions.length}문항 · 4지선다 반복 훈련</p>
+          </div>
+          <div class="mt-5 flex gap-2">
+            <button type="button" class="start-normal-btn flex-1 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              ✏️ 시작하기
+            </button>
+            <button type="button" class="start-shuffle-btn px-3.5 py-3 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition" title="문제와 보기 순서를 섞어서 시작">
+              🔀 섞어서
+            </button>
+          </div>
+        `;
+        card.querySelector(".start-normal-btn").addEventListener("click", () => startQuizSession(quiz, { shuffle: false }));
+        card.querySelector(".start-shuffle-btn").addEventListener("click", () => startQuizSession(quiz, { shuffle: true }));
+        container.appendChild(card);
+      });
+    }
+
+    function startQuizSession(quiz, { category = "전체", shuffle = false, reviewQuestions = null } = {}) {
+      const source = reviewQuestions
+        ? reviewQuestions
+        : (category === "전체" ? quiz.questions : quiz.questions.filter((q) => q.category === category));
+
+      const ordered = shuffle ? shuffleArray(source) : [...source];
+      const prepared = ordered.map((q) => cloneQuestionWithShuffledOptions(q));
+
+      appState.session = {
+        quiz,
+        activeCategory: category,
+        isReviewMode: Boolean(reviewQuestions),
+        questions: prepared,
+        currentIndex: 0,
+        answers: {}
+      };
+
+      document.getElementById("quizTitleHeader").textContent = quiz.title;
+      document.getElementById("quizLevelBadge").textContent = quiz.level || "4A";
+
+      const banner = document.getElementById("reviewBanner");
+      if (reviewQuestions) {
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+        document.getElementById("reviewBannerText").textContent = `🔄 틀린 문제 집중 복습 (${prepared.length}문항)`;
+      } else {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }
+
+      renderCategoryPills();
+      showView("viewStudentQuiz");
+      renderCurrentQuestion();
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById("quizCategoryPills");
+      const { quiz, activeCategory, isReviewMode } = appState.session;
+      container.innerHTML = "";
+      if (isReviewMode) return;
+
+      const counts = { "전체": quiz.questions.length };
+      quiz.questions.forEach((q) => {
+        counts[q.category] = (counts[q.category] || 0) + 1;
+      });
+
+      const cats = [
+        "전체",
+        ...CATEGORY_ORDER.filter((c) => counts[c]),
+        ...Object.keys(counts).filter((c) => c !== "전체" && !CATEGORY_ORDER.includes(c))
+      ];
+
+      cats.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = cat === activeCategory;
+        btn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition border ${
+          active
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+            : "bg-white text-slate-600 border-slate-200 hover:border-indigo-400"
+        }`;
+        btn.textContent = `${cat} (${counts[cat]})`;
+        btn.addEventListener("click", () => startQuizSession(quiz, { category: cat, shuffle: false }));
+        container.appendChild(btn);
+      });
+    }
+
+    function getSessionStats() {
+      const { questions, answers } = appState.session;
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach((q, idx) => {
+        if (answers[idx] !== undefined) {
+          answered++;
+          if (answers[idx] === q.answerIndex) correct++;
+          else wrong++;
+        }
+      });
+
+      const rate = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      return { total, answered, correct, wrong, rate };
+    }
+
+    function renderCurrentQuestion() {
+      const { questions, currentIndex, answers } = appState.session;
+      const q = questions[currentIndex];
+      const chosenIdx = answers[currentIndex];
+      const isAnswered = chosenIdx !== undefined;
+      const stats = getSessionStats();
+
+      // Update Scoreboard & Progress Bar
+      document.getElementById("liveProgress").textContent = `${currentIndex + 1} / ${stats.total}`;
+      document.getElementById("liveCorrect").textContent = String(stats.correct);
+      document.getElementById("liveWrong").textContent = String(stats.wrong);
+      document.getElementById("liveRate").textContent = `${stats.rate}%`;
+      document.getElementById("quizProgressBar").style.width = `${stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0}%`;
+
+      document.getElementById("qCategoryBadge").textContent = q.category;
+      document.getElementById("qSubPrompt").textContent = q.subPrompt || "";
+      document.getElementById("qNumberLabel").textContent = `Q${currentIndex + 1} / ${stats.total}`;
+
+      // Prompt Display
+      const promptEl = document.getElementById("qPromptText");
+      promptEl.textContent = q.prompt;
+      promptEl.className = q.category === "히라가나 → 뜻"
+        ? "jp font-extrabold text-slate-900 text-4xl sm:text-5xl tracking-wide"
+        : "jp font-extrabold text-slate-900 text-2xl sm:text-3xl";
+
+      // 4 Options: Hide reveal before answering; simultaneously show ALL 4 reveals immediately after selecting
+      const listEl = document.getElementById("qOptionsList");
+      listEl.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cardStyle = "bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30";
+        let letterStyle = "bg-slate-100 text-slate-600";
+        let revealStyle = "bg-indigo-50 text-indigo-700";
+        let statusIcon = "";
+
+        if (isAnswered) {
+          if (idx === q.answerIndex) {
+            cardStyle = "bg-emerald-50 border-emerald-500";
+            letterStyle = "bg-emerald-600 text-white";
+            revealStyle = "bg-emerald-100 text-emerald-800";
+            statusIcon = `<span class="text-emerald-600 font-extrabold text-lg">✓</span>`;
+          } else if (idx === chosenIdx) {
+            cardStyle = "bg-rose-50 border-rose-500";
+            letterStyle = "bg-rose-600 text-white";
+            revealStyle = "bg-rose-100 text-rose-800";
+            statusIcon = `<span class="text-rose-600 font-extrabold text-lg">✕</span>`;
+          } else {
+            cardStyle = "bg-white border-slate-200 opacity-90";
+          }
+        }
+
+        const revealHtml = isAnswered && opt.reveal
+          ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold jp ${revealStyle} fade-in">${escapeHtml(opt.reveal)}</span>`
+          : "";
+
+        btn.className = `w-full flex items-center justify-between gap-3 text-left border-2 rounded-2xl px-4 py-3.5 transition ${cardStyle}`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <span class="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold ${letterStyle}">
+              ${LETTERS[idx]}
+            </span>
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="jp font-bold text-slate-900 ${q.category === "히라가나 → 뜻" ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}">${escapeHtml(opt.label)}</span>
+              ${revealHtml}
+            </div>
+          </div>
+          ${statusIcon}
+        `;
+
+        btn.addEventListener("click", () => {
+          if (appState.session.answers[currentIndex] !== undefined) return;
+          appState.session.answers[currentIndex] = idx;
+          renderCurrentQuestion();
+        });
+
+        listEl.appendChild(btn);
+      });
+
+      // Explanation Box
+      const expBox = document.getElementById("qExplanationBox");
+      if (isAnswered) {
+        const isCorrect = chosenIdx === q.answerIndex;
+        expBox.className = `mt-4 rounded-2xl p-4 border fade-in ${
+          isCorrect ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"
+        }`;
+        document.getElementById("qExplanationHeader").className = `font-extrabold text-sm mb-1 ${
+          isCorrect ? "text-emerald-700" : "text-rose-700"
+        }`;
+        document.getElementById("qExplanationHeader").textContent = isCorrect
+          ? "✅ 정답입니다! 아주 잘했어요!"
+          : "❌ 아쉽지만 오답이에요! 아래 정답을 확인해 봐요.";
+        document.getElementById("qExplanationBody").textContent = q.explanation || "";
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      // Navigation Buttons
+      const prevBtn = document.getElementById("prevQBtn");
+      const nextBtn = document.getElementById("nextQBtn");
+      prevBtn.disabled = currentIndex === 0;
+
+      const isLast = currentIndex === stats.total - 1;
+      if (isLast) {
+        nextBtn.textContent = "📊 결과 보기";
+        nextBtn.className = "px-5 py-3 rounded-xl text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition";
+        nextBtn.disabled = stats.answered < stats.total;
+      } else {
+        nextBtn.textContent = "다음 문제 →";
+        nextBtn.className = "px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition";
+        nextBtn.disabled = false;
+      }
+    }
+
+    async function finishQuizSession() {
+      const { quiz, questions, answers, isReviewMode } = appState.session;
+      const stats = getSessionStats();
+      const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+      const { grade } = computeGrade(pct);
+
+      const details = questions.map((q, idx) => {
+        const chosenIdx = answers[idx];
+        const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;
+        const correctOpt = q.options[q.answerIndex] || q.options[0];
+        return {
+          questionId: q.id,
+          category: q.category,
+          prompt: q.prompt,
+          isCorrect: chosenIdx === q.answerIndex,
+          pickedLabel: chosenOpt ? chosenOpt.label : "미응답",
+          pickedReveal: chosenOpt ? chosenOpt.reveal : "",
+          correctLabel: correctOpt ? correctOpt.label : "",
+          correctReveal: correctOpt ? correctOpt.reveal : "",
+          explanation: q.explanation || ""
+        };
+      });
+
+      const attemptPayload = {
+        quiz_id: quiz.id,
+        quiz_title: isReviewMode ? `${quiz.title} (오답 복습)` : quiz.title,
+        score: stats.correct,
+        total: stats.total,
+        grade,
+        details
+      };
+
+      const { saved, synced } = await saveAttemptRecord(attemptPayload);
+      showToast(synced ? "☁️ 학습 결과가 클라우드에 자동 저장되었어요!" : "💾 학습 결과가 로컬에 저장되었어요!");
+
+      const container = document.getElementById("studentReportContainer");
+      container.innerHTML = buildVisualReportHTML(saved, { showStudentActions: true });
+      bindStudentReportActions(container, saved);
+      showView("viewStudentReport");
+    }
+
+    // =========================================================
+    // 7. Visual Diagnostic Report (Shared by Student & Admin)
+    // =========================================================
+    function buildVisualReportHTML(attempt, { showStudentActions = false } = {}) {
+      const total = attempt.total || 0;
+      const score = attempt.score || 0;
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const gradeInfo = computeGrade(pct);
+      const details = Array.isArray(attempt.details) ? attempt.details : [];
+
+      const catStats = {};
+      details.forEach((d) => {
+        const c = d.category || "기타";
+        if (!catStats[c]) catStats[c] = { total: 0, correct: 0 };
+        catStats[c].total++;
+        if (d.isCorrect) catStats[c].correct++;
+      });
+
+      const orderedCats = [
+        ...CATEGORY_ORDER.filter((c) => catStats[c]),
+        ...Object.keys(catStats).filter((c) => !CATEGORY_ORDER.includes(c))
+      ];
+
+      const barsHtml = orderedCats.map((cat) => {
+        const st = catStats[cat];
+        const cPct = Math.round((st.correct / st.total) * 100);
+        const barColor = cPct >= 80 ? "bg-emerald-500" : cPct >= 60 ? "bg-indigo-500" : "bg-rose-500";
+        return `
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+              <span class="text-slate-800">${escapeHtml(cat)}</span>
+              <span class="text-slate-600">${st.correct} / ${st.total} (${cPct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${barColor}" style="width: ${cPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const missed = details.filter((d) => !d.isCorrect);
+
+      let diagnosticHtml = "";
+      if (missed.length === 0) {
+        diagnosticHtml = `<p class="text-sm text-indigo-950 font-semibold">• 모든 영역에서 100% 정답을 기록했어요! '섞기' 기능으로 더 빠르게 반응하는 연습을 해보세요.</p>`;
+      } else {
+        let minPct = 101;
+        orderedCats.forEach((c) => {
+          const p = Math.round((catStats[c].correct / catStats[c].total) * 100);
+          if (p < minPct) minPct = p;
+        });
+        const weakCats = orderedCats.filter((c) => Math.round((catStats[c].correct / catStats[c].total) * 100) === minPct);
+
+        let tip = "틀린 단어들을 소리 내어 3번씩 읽고 손으로 써보면 금방 기억나요.";
+        if (weakCats.includes("히라가나 → 뜻")) {
+          tip = "발음 힌트 없이 히라가나 글자만 보고 바로 한국어 뜻을 떠올리는 읽기 연습에 집중해 보세요.";
+        } else if (weakCats.includes("뜻 → 히라가나")) {
+          tip = "한국어 뜻을 보고 머릿속으로 히라가나 글자 모양을 떠올려 보는 훈련이 효과적이에요.";
+        } else if (weakCats.includes("발음 → 히라가나")) {
+          tip = "소리를 들었을 때 헷갈리는 낱글자(し, て, く, め 등) 모양을 한 번 더 구분해 보세요.";
+        }
+
+        diagnosticHtml = `
+          <p class="text-sm text-indigo-950 leading-relaxed">• <strong>집중 보완 영역:</strong> ${escapeHtml(weakCats.join(", "))} (정답률 ${minPct}%)</p>
+          <p class="text-sm text-indigo-950 leading-relaxed">• <strong>맞춤 복습 가이드:</strong> ${tip}</p>
+        `;
+      }
+
+      const wrongCardsHtml = missed.length === 0
+        ? `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center text-emerald-800 font-bold text-sm">🎉 틀린 문제가 하나도 없습니다! 완벽해요!</div>`
+        : `<div class="space-y-3">
+            ${missed.map((m) => `
+              <div class="bg-white border border-slate-200 border-l-4 border-l-rose-500 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">${escapeHtml(m.category)}</span>
+                </div>
+                <div class="jp font-extrabold text-lg text-slate-900 mb-3">${escapeHtml(m.prompt)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
+                  <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                    <div class="text-[11px] font-extrabold text-rose-700 mb-1">✕ 내가 고른 답</div>
+                    <div class="jp font-bold text-slate-900">${escapeHtml(m.pickedLabel || m.pickedText || "")}</div>
+                    ${(m.pickedReveal || m.pickedHint) ? `<div class="text-xs text-slate-600 jp mt-0.5">${escapeHtml(m.pickedReveal || m.pickedHint)}</div>` : ""}
+                  </div>
+                  <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                    <div class="text-[11px] font-extrabold text-emerald-700 mb-1">✓ 실제 정답</div>
+                    <div class="jp font-bold text-slate-900">${escapeHtml(m.correctLabel || m.correctText || "")}</div>
+                    ${(m.correctReveal || m.correctHint) ? `<div class="text-xs text-slate-600 jp mt-0.5">${escapeHtml(m.correctReveal || m.correctHint)}</div>` : ""}
+                  </div>
+                </div>
+                ${m.explanation ? `<div class="text-xs sm:text-sm text-slate-600 bg-slate-50 rounded-xl px-3 py-2 jp">${escapeHtml(m.explanation)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>`;
+
+      const actionsHtml = showStudentActions ? `
+        <div class="flex flex-wrap justify-center gap-3 pt-5 border-t border-slate-200">
+          ${missed.length > 0 ? `<button type="button" class="report-retry-wrong px-5 py-3 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">🔄 틀린 문제만 다시 풀기 (${missed.length}문항)</button>` : ""}
+          <button type="button" class="report-back-list px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">🏠 단원 목록으로</button>
+        </div>
+      ` : "";
+
+      return `
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full mb-2">
+                📅 ${formatDate(attempt.created_at)} · ${escapeHtml(attempt.quiz_title)}
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 학습 진단 리포트</h2>
+              <p class="text-sm text-slate-600 mt-1">${gradeInfo.msg}</p>
+            </div>
+            <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
+              <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl font-extrabold text-white shadow-sm ${gradeInfo.color}">
+                ${gradeInfo.grade}
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-slate-900 leading-none">${pct}%</div>
+                <div class="text-xs font-bold text-slate-500 mt-1">${score} / ${total} 정답</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">📈 영역별 성취도</h3>
+            <div class="space-y-3.5">${barsHtml}</div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">🔍 약점 분석 &amp; 복습 가이드</h3>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-1.5">
+              ${diagnosticHtml}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">📝 오답 비교 노트 (${missed.length}개)</h3>
+            ${wrongCardsHtml}
+          </div>
+
+          ${actionsHtml}
+        </div>
+      `;
+    }
+
+    function bindStudentReportActions(container, attempt) {
+      const retryBtn = container.querySelector(".report-retry-wrong");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          const missedIds = new Set(attempt.details.filter((d) => !d.isCorrect).map((d) => d.questionId));
+          const quiz = appState.session.quiz;
+          const missedQuestions = quiz.questions.filter((q) => missedIds.has(q.id));
+          if (missedQuestions.length > 0) {
+            startQuizSession(quiz, { shuffle: true, reviewQuestions: missedQuestions });
+          }
+        });
+      }
+
+      const backBtn = container.querySelector(".report-back-list");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          renderStudentQuizList();
+          showView("viewStudentList");
+        });
+      }
+    }
+
+    // =========================================================
+    // 8. Admin Mode — Dashboard, Archive, Manage Units, Cloud & AI
+    // =========================================================
+    function renderAdminDashboard() {
+      renderAdminOverview();
+      renderAdminArchive();
+      renderAdminCloudSettings();
+    }
+
+    function renderAdminOverview() {
+      const attempts = appState.attempts;
+      let sumScore = 0;
+      let sumTotal = 0;
+      const catMap = {};
+      const wrongMap = {};
+
+      attempts.forEach((a) => {
+        sumScore += a.score || 0;
+        sumTotal += a.total || 0;
+        const details = Array.isArray(a.details) ? a.details : [];
+        details.forEach((d) => {
+          const cat = d.category || "기타";
+          if (!catMap[cat]) catMap[cat] = { correct: 0, total: 0 };
+          catMap[cat].total++;
+          if (d.isCorrect) {
+            catMap[cat].correct++;
+          } else {
+            const key = `${cat}||${d.prompt}`;
+            if (!wrongMap[key]) {
+              wrongMap[key] = {
+                questionId: d.questionId,
+                category: cat,
+                prompt: d.prompt,
+                correctLabel: d.correctLabel || d.correctText || "",
+                correctReveal: d.correctReveal || d.correctHint || "",
+                count: 0
+              };
+            }
+            wrongMap[key].count++;
+          }
+        });
+      });
+
+      const avgRate = sumTotal > 0 ? Math.round((sumScore / sumTotal) * 100) : 0;
+      document.getElementById("kpiTotalAttempts").textContent = `${attempts.length}회`;
+      document.getElementById("kpiAvgRate").textContent = `${avgRate}%`;
+      document.getElementById("kpiLastDate").textContent = attempts[0] ? formatDate(attempts[0].created_at) : "기록 없음";
+
+      // Category Bar Chart
+      const chartEl = document.getElementById("adminCategoryChart");
+      const cats = [
+        ...CATEGORY_ORDER.filter((c) => catMap[c]),
+        ...Object.keys(catMap).filter((c) => !CATEGORY_ORDER.includes(c))
+      ];
+
+      if (cats.length === 0) {
+        chartEl.innerHTML = `<div class="text-sm text-slate-400 text-center py-4">아직 누적된 풀이 기록이 없습니다. 승혁쿤이 퀴즈를 풀면 자동으로 집계됩니다.</div>`;
+      } else {
+        chartEl.innerHTML = cats.map((cat) => {
+          const st = catMap[cat];
+          const pct = Math.round((st.correct / st.total) * 100);
+          const color = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-indigo-500" : "bg-rose-500";
+          return `
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                <span class="text-slate-800">${escapeHtml(cat)}</span>
+                <span class="text-slate-600">${st.correct} / ${st.total} (${pct}%)</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full rounded-full ${color}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Top Frequently Missed Questions
+      const weakEl = document.getElementById("adminWeaknessList");
+      const sortedWeak = Object.values(wrongMap).sort((a, b) => b.count - a.count).slice(0, 12);
+      const createWeakBtn = document.getElementById("createWeaknessQuizBtn");
+      createWeakBtn.disabled = sortedWeak.length === 0;
+
+      if (sortedWeak.length === 0) {
+        weakEl.innerHTML = `<div class="text-sm text-slate-400 text-center py-4">누적된 오답이 없습니다.</div>`;
+      } else {
+        weakEl.innerHTML = sortedWeak.map((item, idx) => `
+          <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="shrink-0 w-7 h-7 rounded-lg bg-rose-100 text-rose-700 font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">${escapeHtml(item.category)}</span>
+                  <span class="jp font-extrabold text-slate-900">${escapeHtml(item.prompt)}</span>
+                  <span class="text-xs font-bold text-emerald-700 jp">→ ${escapeHtml(item.correctLabel)}</span>
+                </div>
+                ${item.correctReveal ? `<div class="text-xs text-slate-500 jp mt-0.5">${escapeHtml(item.correctReveal)}</div>` : ""}
+              </div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
+              ${item.count}회 오답
+            </span>
+          </div>
+        `).join("");
+      }
+
+      createWeakBtn.onclick = async () => {
+        const allQs = [];
+        appState.quizzes.forEach((qz) => (qz.questions || []).forEach((q) => allQs.push(q)));
+
+        const matched = [];
+        const seen = new Set();
+        sortedWeak.forEach((w) => {
+          const found = allQs.find((q) => q.id === w.questionId || (q.category === w.category && q.prompt === w.prompt));
+          if (found && !seen.has(found.id)) {
+            seen.add(found.id);
+            matched.push({ ...found, id: `weak-${generateUUID().slice(0, 8)}` });
+          }
+        });
+
+        if (matched.length === 0) {
+          showToast("원본 문항을 찾지 못해 복습 단원을 만들 수 없습니다.");
+          return;
+        }
+
+        const today = new Date().toLocaleDateString("ko-KR", { month: "2-digit", day: "2-digit" });
+        try {
+          await saveQuizUnit({
+            title: `🎯 취약 문제 집중 복습 (${today})`,
+            level: "복습",
+            questions: matched
+          });
+          showToast(`🎯 승혁쿤을 위한 취약 문제 복습 단원(${matched.length}문항)이 등록되었습니다!`);
+          renderAdminDashboard();
+        } catch (err) {
+          showToast(`⚠️ 복습 단원 생성 오류: ${err.message}`);
+        }
+      };
+
+      // Manage Quizzes List
+      const manageEl = document.getElementById("adminManageQuizzesList");
+      manageEl.innerHTML = "";
+      if (appState.quizzes.length === 0) {
+        manageEl.innerHTML = `<div class="text-sm text-slate-400 text-center py-4">등록된 단원이 없습니다.</div>`;
+      } else {
+        appState.quizzes.forEach((quiz) => {
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3";
+          row.innerHTML = `
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-700">${escapeHtml(quiz.level || "4A")}</span>
+                <span class="font-bold text-slate-900 text-sm">${escapeHtml(quiz.title)}</span>
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">총 ${quiz.questions.length}문항 · 등록일 ${formatDate(quiz.created_at)}</div>
+            </div>
+            <button type="button" class="del-quiz-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-500 transition">
+              삭제
+            </button>
+          `;
+          row.querySelector(".del-quiz-btn").addEventListener("click", async () => {
+            const ok = await openConfirm("단원 삭제", `"${quiz.title}" 단원을 삭제할까요?`);
+            if (!ok) return;
+            try {
+              await deleteQuizUnit(quiz.id);
+              showToast("단원이 삭제되었습니다.");
+              renderAdminDashboard();
+            } catch (err) {
+              showToast(`⚠️ 삭제 오류: ${err.message}`);
+            }
+          });
+          manageEl.appendChild(row);
+        });
+      }
+    }
+
+    function renderAdminArchive() {
+      const container = document.getElementById("adminArchiveList");
+      if (appState.attempts.length === 0) {
+        container.innerHTML = `<div class="text-sm text-slate-400 text-center py-6">아직 저장된 학습 리포트가 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      appState.attempts.forEach((att) => {
+        const pct = att.total > 0 ? Math.round((att.score / att.total) * 100) : 0;
+        const g = computeGrade(pct);
+
+        const row = document.createElement("div");
+        row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 hover:bg-indigo-50/40 border border-slate-200 rounded-2xl px-4 py-3.5 transition";
+        row.innerHTML = `
+          <div class="flex items-center gap-3 cursor-pointer flex-1 open-report-trigger">
+            <div class="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-base font-extrabold text-white ${g.color}">
+              ${g.grade}
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(att.quiz_title)}</div>
+              <div class="text-xs text-slate-500 font-medium mt-0.5">
+                ${formatDate(att.created_at)} · <strong class="text-indigo-700">${pct}% (${att.score}/${att.total})</strong>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 self-end sm:self-auto">
+            <button type="button" class="open-report-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+              리포트 열기
+            </button>
+            <button type="button" class="delete-attempt-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-500 transition">
+              삭제
+            </button>
+          </div>
+        `;
+
+        const openModal = () => {
+          document.getElementById("reportModalBody").innerHTML = buildVisualReportHTML(att, { showStudentActions: false });
+          document.getElementById("reportModal").classList.remove("hidden");
+        };
+        row.querySelector(".open-report-trigger").addEventListener("click", openModal);
+        row.querySelector(".open-report-btn").addEventListener("click", openModal);
+
+        row.querySelector(".delete-attempt-btn").addEventListener("click", async () => {
+          const ok = await openConfirm("리포트 삭제", `"${att.quiz_title}" (${formatDate(att.created_at)}) 기록을 삭제할까요?`);
+          if (!ok) return;
+          try {
+            await deleteAttemptRecord(att.id);
+            showToast("리포트가 삭제되었습니다.");
+            renderAdminDashboard();
+          } catch (err) {
+            showToast(`⚠️ 삭제 오류: ${err.message}`);
+          }
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function renderAdminCloudSettings() {
+      const { url, key } = getActiveSupabaseConfig();
+      document.getElementById("supabaseUrlInput").value = url;
+      document.getElementById("supabaseKeyInput").value = key;
+
+      const msg = document.getElementById("cloudStatusMessage");
+      if (appState.isCloudConnected) {
+        msg.className = "text-xs font-bold text-emerald-700 pt-1";
+        msg.textContent = "✅ Supabase 클라우드 DB에 정상 연결되어 있습니다.";
+      } else {
+        msg.className = "text-xs font-bold text-amber-700 pt-1";
+        msg.textContent = "⚠️ 현재 오프라인 로컬 모드입니다. 인터넷 연결 또는 키를 확인해 주세요.";
+      }
+
+      const geminiKey = localStorage.getItem(LS_KEYS.GEMINI_KEY) || "";
+      document.getElementById("geminiKeyInput").value = geminiKey;
+      const gStatus = document.getElementById("geminiKeyStatus");
+      if (geminiKey) {
+        gStatus.className = "text-xs font-bold text-emerald-700 pt-0.5";
+        gStatus.textContent = "✅ Gemini API 키가 이 기기에 안전하게 저장되어 있습니다.";
+      } else {
+        gStatus.className = "text-xs font-bold text-amber-700 pt-0.5";
+        gStatus.textContent = "ℹ️ 사진 자동 생성 기능을 쓰려면 Gemini API 키를 입력하고 저장해 주세요.";
+      }
+    }
+
+    // =========================================================
+    // 9. Admin Creator — Photo-to-Quiz (Canvas 1024px + Gemini API)
+    // =========================================================
+    function resizeImageToJpegBase64(file, maxDim = 1024, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("이미지 파일을 읽을 수 없습니다."));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("지원하지 않는 이미지 형식입니다."));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const base64 = dataUrl.split(",")[1];
+            resolve({ dataUrl, base64, mimeType: "image/jpeg" });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+      if (files.length === 0) return;
+
+      for (const file of files) {
+        try {
+          const resized = await resizeImageToJpegBase64(file, 1024, 0.8);
+          appState.uploadedPhotos.push({ id: generateUUID(), name: file.name, ...resized });
+        } catch (err) {
+          showToast(`⚠️ "${file.name}" 처리 실패: ${err.message}`);
+        }
+      }
+      renderPhotoThumbnails();
+    }
+
+    function renderPhotoThumbnails() {
+      const wrap = document.getElementById("photoThumbnailsWrap");
+      const grid = document.getElementById("photoThumbnailsGrid");
+      const label = document.getElementById("photoCountLabel");
+
+      if (appState.uploadedPhotos.length === 0) {
+        wrap.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+
+      wrap.classList.remove("hidden");
+      label.textContent = `선택된 학습지 사진 ${appState.uploadedPhotos.length}장`;
+      grid.innerHTML = "";
+
+      appState.uploadedPhotos.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "relative rounded-xl overflow-hidden border border-slate-200 aspect-square bg-slate-100";
+        div.innerHTML = `
+          <img src="${p.dataUrl}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+          <button type="button" class="remove-photo-btn absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/75 hover:bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center transition">✕</button>
+        `;
+        div.querySelector(".remove-photo-btn").addEventListener("click", () => {
+          appState.uploadedPhotos = appState.uploadedPhotos.filter((item) => item.id !== p.id);
+          renderPhotoThumbnails();
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    async function callGeminiWithFallback(apiKey, payload) {
+      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      let lastError = null;
+
+      for (let m = 0; m < models.length; m++) {
+        const model = models[m];
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) return res.json();
+
+        // If 404 on gemini-2.5-flash, automatically fallback to gemini-2.0-flash
+        if (res.status === 404 && m < models.length - 1) {
+          continue;
+        }
+
+        let errMsg = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error?.message) errMsg = errJson.error.message;
+        } catch (e) {}
+        lastError = new Error(errMsg);
+        break;
+      }
+
+      throw lastError || new Error("Gemini API 호출에 실패했습니다.");
+    }
+
+    async function generateQuizFromPhotos() {
+      const errorBox = document.getElementById("aiErrorBox");
+      const loadingBox = document.getElementById("aiLoadingBox");
+      const previewSec = document.getElementById("aiPreviewSection");
+      const genBtn = document.getElementById("aiGenerateBtn");
+
+      errorBox.classList.add("hidden");
+
+      const apiKey = (localStorage.getItem(LS_KEYS.GEMINI_KEY) || "").trim();
+      if (!apiKey) {
+        errorBox.textContent = "⚠️ 먼저 상단 '☁️ 클라우드 & AI 연결' 탭에서 Gemini API 키를 입력하고 저장해 주세요.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      if (appState.uploadedPhotos.length === 0) {
+        errorBox.textContent = "⚠️ 먼저 학습지 사진을 1장 이상 업로드해 주세요.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      const customTitle = document.getElementById("aiUnitTitleInput").value.trim();
+      const level = document.getElementById("aiUnitLevelInput").value.trim() || "4A";
+      const targetCount = Number(document.getElementById("aiQuestionCountSelect").value) || 20;
+
+      genBtn.disabled = true;
+      loadingBox.classList.remove("hidden");
+      previewSec.classList.add("hidden");
+
+      const promptText = `
+당신은 한국인 초급 일본어 학습자(구몬 일어 학습자 승혁쿤)를 위한 일본어 교육 전문가입니다.
+첨부된 일본어 학습지 사진(들)을 꼼꼼히 읽고, 사진 속 일본어 단어·낱글자·한글 발음·한국어 뜻을 모두 추출한 뒤 정확히 ${targetCount}문항의 4지선다 퀴즈를 JSON으로 생성해 주세요.
+
+[필수 출력 규칙]
+1. title: 사용자가 지정한 제목이 있다면 "${customTitle}"을 사용하고, 비어 있다면 사진의 교재 단계와 주제를 반영해 자연스러운 한국어 제목을 지어주세요. (예: "구몬 일어 4A 11a~20b (단어 2: 동물)")
+2. category는 반드시 다음 3가지 중에서만 고르게 배분하세요:
+   - "히라가나 → 뜻": prompt에는 일본어 단어만 제시(발음·뜻 절대 쓰지 말 것), options의 label은 한국어 뜻, reveal은 "[한글발음 · 뜻]" 또는 "[일본어 · 한글발음]" 형식
+   - "뜻 → 히라가나": prompt에는 한국어 뜻만 제시, options의 label은 일본어 단어, reveal은 "[한글발음 · 뜻]" 형식
+   - "발음 → 히라가나": prompt에는 "[한글발음]"만 제시(단어 또는 집중 낱글자), options의 label은 일본어 단어/글자, reveal은 "[한글발음 · 뜻]" 형식
+3. 모든 문항의 options 배열은 정확히 4개이며, answerIndex는 0~3 사이의 정답 인덱스입니다.
+4. 오답 보기도 가능하면 같은 학습지 사진에 등장하는 다른 단어들을 활용해 복습 효과를 높이세요.
+5. explanation은 초급 학습자가 쉽게 이해할 수 있는 친절한 1줄 한국어 해설로 작성하세요.
+`.trim();
+
+      const parts = [{ text: promptText }];
+      appState.uploadedPhotos.forEach((p) => {
+        parts.push({ inlineData: { mimeType: p.mimeType, data: p.base64 } });
+      });
+
+      const payload = {
+        contents: [{ role: "user", parts }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              title: { type: "STRING" },
+              questions: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    category: { type: "STRING" },
+                    prompt: { type: "STRING" },
+                    subPrompt: { type: "STRING" },
+                    options: {
+                      type: "ARRAY",
+                      items: {
+                        type: "OBJECT",
+                        properties: {
+                          label: { type: "STRING" },
+                          reveal: { type: "STRING" }
+                        },
+                        required: ["label", "reveal"]
+                      }
+                    },
+                    answerIndex: { type: "INTEGER" },
+                    explanation: { type: "STRING" }
+                  },
+                  required: ["category", "prompt", "options", "answerIndex", "explanation"]
+                }
+              }
+            },
+            required: ["title", "questions"]
+          }
+        }
+      };
+
+      try {
+        const result = await callGeminiWithFallback(apiKey, payload);
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error("AI 응답에서 퀴즈 데이터를 읽지 못했습니다.");
+
+        const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
+        if (!Array.isArray(parsed.questions) || parsed.questions.length === 0) {
+          throw new Error("생성된 문항이 없습니다. 사진이 선명한지 확인해 주세요.");
+        }
+
+        const sanitized = parsed.questions
+          .filter((q) => q.prompt && Array.isArray(q.options) && q.options.length >= 2)
+          .map((q, i) => normalizeQuestion({ ...q, id: `ai-${Date.now()}-${i}` }, i));
+
+        appState.aiDraftUnit = {
+          title: customTitle || parsed.title || `새 일본어 단원 (${level})`,
+          level,
+          questions: sanitized
+        };
+
+        renderAiDraftPreview();
+      } catch (err) {
+        console.error("Photo-to-quiz error:", err);
+        errorBox.textContent = `❌ 사진 분석 오류: ${err.message} (API 키가 올바른지 '☁️ 클라우드 & AI 연결' 탭에서 확인해 주세요.)`;
+        errorBox.classList.remove("hidden");
+      } finally {
+        genBtn.disabled = false;
+        loadingBox.classList.add("hidden");
+      }
+    }
+
+    function renderAiDraftPreview() {
+      const draft = appState.aiDraftUnit;
+      const previewSec = document.getElementById("aiPreviewSection");
+      const summaryEl = document.getElementById("aiPreviewSummary");
+      const listEl = document.getElementById("aiPreviewQuestionsList");
+
+      if (!draft || draft.questions.length === 0) {
+        previewSec.classList.add("hidden");
+        return;
+      }
+
+      previewSec.classList.remove("hidden");
+      summaryEl.textContent = `[${draft.level}] ${draft.title} · 총 ${draft.questions.length}문항`;
+      listEl.innerHTML = "";
+
+      draft.questions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-slate-50 border border-slate-200 rounded-2xl p-4";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-extrabold text-slate-400">Q${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">${escapeHtml(q.category)}</span>
+              <span class="jp font-extrabold text-slate-900 text-base">${escapeHtml(q.prompt)}</span>
+            </div>
+            <button type="button" class="remove-draft-q shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-500 transition">
+              삭제
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">
+            ${q.options.map((o, i) => `
+              <div class="text-xs px-2.5 py-1.5 rounded-lg border ${i === q.answerIndex ? "bg-emerald-50 border-emerald-300 font-bold text-emerald-900" : "bg-white border-slate-200 text-slate-700"} jp">
+                ${LETTERS[i]}. ${escapeHtml(o.label)} <span class="text-slate-400">${escapeHtml(o.reveal)}</span> ${i === q.answerIndex ? "✓" : ""}
+              </div>
+            `).join("")}
+          </div>
+          <div class="text-xs text-slate-500 jp">${escapeHtml(q.explanation)}</div>
+        `;
+        card.querySelector(".remove-draft-q").addEventListener("click", () => {
+          draft.questions.splice(idx, 1);
+          renderAiDraftPreview();
+        });
+        listEl.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 10. Admin Creator — Simple Word Table Auto-Quiz Builder
+    // =========================================================
+    function addWordTableRow(jp = "", reading = "", meaning = "") {
+      const tbody = document.getElementById("wordTableBody");
+      const tr = document.createElement("tr");
+      tr.className = "word-row";
+      tr.innerHTML = `
+        <td class="py-2 pr-2">
+          <input type="text" class="w-jp w-full rounded-xl border border-slate-300 px-3 py-2 text-sm jp focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="예: いぬ" value="${escapeHtml(jp)}" />
+        </td>
+        <td class="py-2 px-2">
+          <input type="text" class="w-read w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="예: 이누" value="${escapeHtml(reading)}" />
+        </td>
+        <td class="py-2 px-2">
+          <input type="text" class="w-mean w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="예: 개" value="${escapeHtml(meaning)}" />
+        </td>
+        <td class="py-2 pl-2 text-center">
+          <button type="button" class="del-row-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-600 text-slate-500 font-bold text-xs transition">✕</button>
+        </td>
+      `;
+      tr.querySelector(".del-row-btn").addEventListener("click", () => {
+        if (tbody.querySelectorAll(".word-row").length > 1) tr.remove();
+      });
+      tbody.appendChild(tr);
+    }
+
+    function initWordTable() {
+      const tbody = document.getElementById("wordTableBody");
+      if (tbody.children.length === 0) {
+        for (let i = 0; i < 4; i++) addWordTableRow();
+      }
+    }
+
+    async function buildAndRegisterFromWordTable() {
+      const title = document.getElementById("tableUnitTitleInput").value.trim();
+      const level = document.getElementById("tableUnitLevelInput").value.trim() || "4A";
+      const rows = Array.from(document.querySelectorAll("#wordTableBody .word-row"));
+
+      const words = rows
+        .map((r) => ({
+          jp: r.querySelector(".w-jp").value.trim(),
+          reading: r.querySelector(".w-read").value.trim(),
+          meaning: r.querySelector(".w-mean").value.trim()
+        }))
+        .filter((w) => w.jp && w.meaning);
+
+      if (!title) {
+        showToast("⚠️ 단원 제목을 입력해 주세요.");
+        return;
+      }
+      if (words.length < 4) {
+        showToast("⚠️ 4지선다 보기를 만들려면 최소 4개 이상의 단어를 입력해 주세요.");
+        return;
+      }
+
+      const generated = [];
+      const pickDistractors = (idx) => shuffleArray(words.filter((_, i) => i !== idx)).slice(0, 3);
+
+      // 1) 히라가나 → 뜻
+      words.forEach((w, idx) => {
+        const dist = pickDistractors(idx);
+        const raw = [
+          { label: w.meaning, reveal: `[${w.jp}${w.reading ? " · " + w.reading : ""}]`, isAns: true },
+          ...dist.map((d) => ({ label: d.meaning, reveal: `[${d.jp}${d.reading ? " · " + d.reading : ""}]`, isAns: false }))
+        ];
+        const shuffled = shuffleArray(raw);
+        generated.push({
+          id: `tbl-h2m-${Date.now()}-${idx}`,
+          category: "히라가나 → 뜻",
+          prompt: w.jp,
+          subPrompt: "알맞은 한국어 뜻을 고르세요",
+          options: shuffled.map(({ label, reveal }) => ({ label, reveal })),
+          answerIndex: shuffled.findIndex((o) => o.isAns),
+          explanation: `${w.jp}${w.reading ? "(" + w.reading + ")" : ""}는 '${w.meaning}'을(를) 뜻합니다.`
+        });
+      });
+
+      // 2) 뜻 → 히라가나
+      words.forEach((w, idx) => {
+        const dist = pickDistractors(idx);
+        const raw = [
+          { label: w.jp, reveal: `[${w.reading ? w.reading + " · " : ""}${w.meaning}]`, isAns: true },
+          ...dist.map((d) => ({ label: d.jp, reveal: `[${d.reading ? d.reading + " · " : ""}${d.meaning}]`, isAns: false }))
+        ];
+        const shuffled = shuffleArray(raw);
+        generated.push({
+          id: `tbl-m2h-${Date.now()}-${idx}`,
+          category: "뜻 → 히라가나",
+          prompt: w.meaning,
+          subPrompt: "알맞은 일본어 단어를 고르세요",
+          options: shuffled.map(({ label, reveal }) => ({ label, reveal })),
+          answerIndex: shuffled.findIndex((o) => o.isAns),
+          explanation: `'${w.meaning}'은(는) 일본어로 ${w.jp}${w.reading ? "(" + w.reading + ")" : ""}입니다.`
+        });
+      });
+
+      // 3) 발음 → 히라가나
+      words.forEach((w, idx) => {
+        if (!w.reading) return;
+        const dist = pickDistractors(idx);
+        const raw = [
+          { label: w.jp, reveal: `[${w.reading} · ${w.meaning}]`, isAns: true },
+          ...dist.map((d) => ({ label: d.jp, reveal: `[${d.reading ? d.reading + " · " : ""}${d.meaning}]`, isAns: false }))
+        ];
+        const shuffled = shuffleArray(raw);
+        generated.push({
+          id: `tbl-p2h-${Date.now()}-${idx}`,
+          category: "발음 → 히라가나",
+          prompt: `[${w.reading}]`,
+          subPrompt: "발음에 맞는 일본어 단어를 고르세요",
+          options: shuffled.map(({ label, reveal }) => ({ label, reveal })),
+          answerIndex: shuffled.findIndex((o) => o.isAns),
+          explanation: `[${w.reading}]은(는) ${w.jp}(${w.meaning})입니다.`
+        });
+      });
+
+      try {
+        await saveQuizUnit({ title, level, questions: generated });
+        showToast(`✅ "${title}" (${generated.length}문항) 단원이 등록되었습니다!`);
+        document.getElementById("tableUnitTitleInput").value = "";
+        document.getElementById("wordTableBody").innerHTML = "";
+        initWordTable();
+        renderAdminDashboard();
+      } catch (err) {
+        showToast(`⚠️ 등록 오류: ${err.message}`);
+      }
+    }
+
+    // =========================================================
+    // 11. Event Wiring
+    // =========================================================
+    document.getElementById("homeLogoBtn").addEventListener("click", () => showView("viewHome"));
+    document.getElementById("backToHomeBtn").addEventListener("click", () => showView("viewHome"));
+
+    document.getElementById("enterStudentBtn").addEventListener("click", async () => {
+      await loadAllData();
+      renderStudentQuizList();
+      showView("viewStudentList");
+    });
+
+    document.getElementById("refreshStudentListBtn").addEventListener("click", async () => {
+      await loadAllData();
+      renderStudentQuizList();
+      showToast("단원 목록을 새로고침했습니다.");
+    });
+
+    // PIN Modal
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+
+    document.getElementById("enterAdminBtn").addEventListener("click", () => {
+      pinInput.value = "";
+      pinError.textContent = "";
+      pinModal.classList.remove("hidden");
+      setTimeout(() => pinInput.focus(), 50);
+    });
+    document.getElementById("pinCancelBtn").addEventListener("click", () => pinModal.classList.add("hidden"));
+
+    async function verifyAdminPin() {
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        pinModal.classList.add("hidden");
+        await loadAllData();
+        initWordTable();
+        renderAdminDashboard();
+        showView("viewAdmin");
+      } else {
+        pinError.textContent = "PIN 번호가 일치하지 않습니다.";
+        pinInput.value = "";
+        pinInput.focus();
+      }
+    }
+    document.getElementById("pinSubmitBtn").addEventListener("click", verifyAdminPin);
+    pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") verifyAdminPin(); });
+
+    // Student Quiz Navigation
+    document.getElementById("exitQuizBtn").addEventListener("click", () => {
+      renderStudentQuizList();
+      showView("viewStudentList");
+    });
+
+    document.getElementById("shuffleQuizBtn").addEventListener("click", () => {
+      const { quiz, activeCategory, isReviewMode, questions } = appState.session;
+      startQuizSession(quiz, {
+        category: activeCategory,
+        shuffle: true,
+        reviewQuestions: isReviewMode ? questions : null
+      });
+      showToast("🔀 문제와 보기 순서를 섞었어요!");
+    });
+
+    document.getElementById("exitReviewModeBtn").addEventListener("click", () => {
+      startQuizSession(appState.session.quiz, { category: "전체", shuffle: false });
+    });
+
+    document.getElementById("prevQBtn").addEventListener("click", () => {
+      if (appState.session.currentIndex > 0) {
+        appState.session.currentIndex--;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("nextQBtn").addEventListener("click", () => {
+      const stats = getSessionStats();
+      if (appState.session.currentIndex < stats.total - 1) {
+        appState.session.currentIndex++;
+        renderCurrentQuestion();
+      } else if (stats.answered === stats.total) {
+        finishQuizSession();
+      }
+    });
+
+    // Admin Main Tabs
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm"
+            : "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50";
+        });
+        document.getElementById("adminTabOverview").classList.toggle("hidden", tab !== "overview");
+        document.getElementById("adminTabArchive").classList.toggle("hidden", tab !== "archive");
+        document.getElementById("adminTabCreator").classList.toggle("hidden", tab !== "creator");
+        document.getElementById("adminTabCloud").classList.toggle("hidden", tab !== "cloud");
+      });
+    });
+
+    document.getElementById("adminRefreshBtn").addEventListener("click", async () => {
+      await loadAllData();
+      renderAdminDashboard();
+      showToast("최신 학습 데이터를 불러왔습니다.");
+    });
+
+    document.getElementById("closeReportModalBtn").addEventListener("click", () => {
+      document.getElementById("reportModal").classList.add("hidden");
+    });
+
+    // Creator Sub-tabs
+    const subTabPhotoBtn = document.getElementById("subTabPhotoBtn");
+    const subTabTableBtn = document.getElementById("subTabTableBtn");
+    const creatorPanelPhoto = document.getElementById("creatorPanelPhoto");
+    const creatorPanelTable = document.getElementById("creatorPanelTable");
+
+    subTabPhotoBtn.addEventListener("click", () => {
+      subTabPhotoBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 shadow-sm transition";
+      subTabTableBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition";
+      creatorPanelPhoto.classList.remove("hidden");
+      creatorPanelTable.classList.add("hidden");
+    });
+
+    subTabTableBtn.addEventListener("click", () => {
+      subTabTableBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-violet-700 shadow-sm transition";
+      subTabPhotoBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition";
+      creatorPanelTable.classList.remove("hidden");
+      creatorPanelPhoto.classList.add("hidden");
+      initWordTable();
+    });
+
+    // Photo Dropzone Events
+    const dropzone = document.getElementById("photoDropzone");
+    const fileInput = document.getElementById("photoFileInput");
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      handlePhotoFiles(e.target.files);
+      fileInput.value = "";
+    });
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dropzone-active");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dropzone-active"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dropzone-active");
+      handlePhotoFiles(e.dataTransfer.files);
+    });
+    document.getElementById("clearPhotosBtn").addEventListener("click", () => {
+      appState.uploadedPhotos = [];
+      renderPhotoThumbnails();
+    });
+    document.getElementById("aiGenerateBtn").addEventListener("click", generateQuizFromPhotos);
+
+    document.getElementById("aiRegisterGeneratedBtn").addEventListener("click", async () => {
+      if (!appState.aiDraftUnit || appState.aiDraftUnit.questions.length === 0) return;
+      try {
+        await saveQuizUnit(appState.aiDraftUnit);
+        showToast(`✅ "${appState.aiDraftUnit.title}" 단원이 승혁쿤 목록에 등록되었습니다!`);
+        appState.uploadedPhotos = [];
+        appState.aiDraftUnit = null;
+        document.getElementById("aiUnitTitleInput").value = "";
+        renderPhotoThumbnails();
+        renderAiDraftPreview();
+        renderAdminDashboard();
+      } catch (err) {
+        showToast(`⚠️ 등록 오류: ${err.message}`);
+      }
+    });
+
+    // Word Table Events
+    document.getElementById("addWordRowBtn").addEventListener("click", () => addWordTableRow());
+    document.getElementById("tableGenerateBtn").addEventListener("click", buildAndRegisterFromWordTable);
+
+    // Cloud & AI Settings Events
+    document.getElementById("saveCloudBtn").addEventListener("click", async () => {
+      const url = document.getElementById("supabaseUrlInput").value.trim();
+      const key = document.getElementById("supabaseKeyInput").value.trim();
+      const msg = document.getElementById("cloudStatusMessage");
+
+      if (!url || !key) {
+        msg.className = "text-xs font-bold text-rose-600 pt-1";
+        msg.textContent = "⚠️ Project URL과 Key를 모두 입력해 주세요.";
+        return;
+      }
+
+      try {
+        const testClient = window.supabase.createClient(url, key);
+        const { error } = await testClient.from("quizzes").select("id").limit(1);
+        if (error) throw error;
+
+        localStorage.setItem(LS_KEYS.SB_URL, url);
+        localStorage.setItem(LS_KEYS.SB_KEY, key);
+        initSupabaseClient();
+        await loadAllData();
+        renderAdminDashboard();
+        showToast("☁️ Supabase 클라우드 연결에 성공했습니다!");
+      } catch (err) {
+        msg.className = "text-xs font-bold text-rose-600 pt-1";
+        msg.textContent = `❌ 연결 실패: ${err.message || "URL 또는 키를 확인해 주세요."}`;
+      }
+    });
+
+    document.getElementById("resetCloudDefaultBtn").addEventListener("click", async () => {
+      localStorage.removeItem(LS_KEYS.SB_URL);
+      localStorage.removeItem(LS_KEYS.SB_KEY);
+      initSupabaseClient();
+      await loadAllData();
+      renderAdminDashboard();
+      showToast("기본 클라우드 연결 설정으로 복원했습니다.");
+    });
+
+    const geminiKeyInput = document.getElementById("geminiKeyInput");
+    const toggleVisBtn = document.getElementById("toggleGeminiKeyVisBtn");
+    toggleVisBtn.addEventListener("click", () => {
+      const isHidden = geminiKeyInput.type === "password";
+      geminiKeyInput.type = isHidden ? "text" : "password";
+      toggleVisBtn.textContent = isHidden ? "숨기기" : "보기";
+    });
+
+    document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
+      const key = geminiKeyInput.value.trim();
+      if (!key) {
+        showToast("⚠️ 저장할 Gemini API 키를 입력해 주세요.");
+        return;
+      }
+      localStorage.setItem(LS_KEYS.GEMINI_KEY, key);
+      renderAdminCloudSettings();
+      showToast("🔑 Gemini API 키가 이 기기에 저장되었습니다.");
+    });
+
+    document.getElementById("clearGeminiKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(LS_KEYS.GEMINI_KEY);
+      renderAdminCloudSettings();
+      showToast("저장된 Gemini API 키를 삭제했습니다.");
+    });
+
+    // Keyboard Shortcuts during Student Quiz
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("viewStudentQuiz").classList.contains("hidden")) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        const { currentIndex, answers, questions } = appState.session;
+        if (answers[currentIndex] === undefined && questions[currentIndex] && idx < questions[currentIndex].options.length) {
+          appState.session.answers[currentIndex] = idx;
+          renderCurrentQuestion();
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (!document.getElementById("prevQBtn").disabled) document.getElementById("prevQBtn").click();
+      } else if (e.key === "ArrowRight") {
+        if (!document.getElementById("nextQBtn").disabled) document.getElementById("nextQBtn").click();
+      }
+    });
+
+    // =========================================================
+    // 12. App Bootstrap
+    // =========================================================
+    (async function boot() {
+      initSupabaseClient();
+      await loadAllData();
+      showView("viewHome");
+    })();
+  </script>
+</body>
+</html>
