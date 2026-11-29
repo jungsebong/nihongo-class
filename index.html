@@ -2568,22 +2568,7 @@ async function callGeminiWithFallback(apiKey, payload) {
       if (e.key === "Enter") handlePasswordReset();
     });
     document.getElementById("pwChangeCancelBtn").addEventListener("click", logoutUser);
-        if (pinInput.value.trim() === ADMIN_PIN) {
-        pinModal.classList.add("hidden");
-        await loadAllData();
-        initWordTable();
-        renderAdminDashboard();
-        showView("viewAdmin");
-      } else {
-        pinError.textContent = "PIN 번호가 일치하지 않습니다.";
-        pinInput.value = "";
-        pinInput.focus();
-      }
-    }
-    document.getElementById("pinSubmitBtn").addEventListener("click", verifyAdminPin);
-    pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") verifyAdminPin(); });
-
-    // Student Quiz Navigation
+           // Student Quiz Navigation
     document.getElementById("exitQuizBtn").addEventListener("click", () => {
       renderStudentQuizList();
       showView("viewStudentList");
