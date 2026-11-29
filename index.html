@@ -2030,7 +2030,7 @@
     }
 
     async function callGeminiWithFallback(apiKey, payload) {
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      const models = ["gemini-2.5-flash", "gemini-3.8-flash"];
       let lastError = null;
 
       for (let m = 0; m < models.length; m++) {
@@ -2044,7 +2044,7 @@
 
         if (res.ok) return res.json();
 
-        // If 404 on gemini-2.5-flash, automatically fallback to gemini-2.0-flash
+        // If 404 on gemini-2.5-flash, automatically fallback to gemini-3.8-flash
         if (res.status === 404 && m < models.length - 1) {
           continue;
         }
